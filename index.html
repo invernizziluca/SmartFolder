@@ -47,6 +47,8 @@ a{color:inherit}
 h1,h2,h3,p{margin:0}
 .shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .side{background:var(--navy);color:#fff;padding:22px 16px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side-panel,.v3-month-nav{display:contents}
+.mobile-menu,.mobile-sort,.mobile-cell-label,.v3-month-empty{display:none}
 .brand{background:#fff;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:9px;margin-bottom:26px;text-decoration:none}
 .brand svg{width:34px;height:28px;flex:none}
 .brand b{font-size:22px;letter-spacing:-.02em;color:var(--navy);font-weight:700}
@@ -115,6 +117,8 @@ table{border-collapse:collapse;width:100%}
 .card .tbl tr:first-child th:last-child{border-top-right-radius:var(--r)}
 .card .chead + .tblwrap .tbl th{border-radius:0}
 .tblwrap{overflow-x:auto}
+.contract-link{text-decoration:none}
+.contract-link:focus-visible{text-decoration:underline}
 .pill{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .pill.gruen{background:var(--okbg);color:var(--ok)}.pill.orange{background:var(--warnbg);color:var(--warn)}.pill.rot{background:var(--badbg);color:var(--bad)}
 .pill.blau{background:var(--infobg);color:var(--navy)}.pill.grau{background:var(--greybg);color:var(--mut)}
@@ -153,6 +157,7 @@ table{border-collapse:collapse;width:100%}
 .kv > div{padding:8px 0;border-top:1px solid var(--line2)}
 .kv > div:nth-child(-n+3){border-top:0}
 .kv .k{color:var(--mut)}
+.kv.rollen{grid-template-columns:170px 1fr}
 .konf{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .konf.h{background:var(--okbg);color:var(--ok)}.konf.m{background:var(--warnbg);color:var(--warn)}.konf.l{background:var(--badbg);color:var(--bad)}
 .tl{position:relative;height:74px;margin:8px 4px 2px}
@@ -181,9 +186,12 @@ table{border-collapse:collapse;width:100%}
 .mod .x:hover{background:var(--line2)}
 .mod .body{padding:18px 22px}
 .mod footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#f9fafc}
+.mod-actions{display:flex;gap:8px;align-items:center}
+.mod-actions.source-actions{gap:10px}
 .drop{border:2px dashed #b9c4d8;border-radius:14px;padding:26px 18px;text-align:center;background:#f8fbfd;color:var(--mut)}
 .drop.over{border-color:var(--cyan);background:var(--cyanbg2)}
 .drop b{display:block;color:var(--navy);font-size:16px;margin-bottom:3px}
+.drop .btn{display:inline-block}
 .muster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .muster button{all:unset;cursor:pointer;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff}
 .muster button:hover{border-color:var(--cyan);background:var(--cyanbg2)}
@@ -201,6 +209,7 @@ table{border-collapse:collapse;width:100%}
 .feld .inp{width:100%;padding:6px 9px}
 .feld .hin{grid-column:2 / 5;font-size:12px;color:var(--warn);margin-top:-3px}
 .feld input[type=checkbox]{width:18px;height:18px;accent-color:#3fa66a}
+.feld.edit-field{grid-template-columns:190px 1fr}
 .note{font-size:12.5px;color:var(--mut);background:#f5f8fb;border-radius:9px;padding:9px 11px;margin-top:12px}
 .note b{color:var(--navy)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-weight:600;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:80}
@@ -216,6 +225,7 @@ table{border-collapse:collapse;width:100%}
 .rng{display:grid;grid-template-columns:230px 1fr 110px;gap:12px;align-items:center;padding:7px 0;font-size:14.5px}
 .rng input[type=range]{width:100%;accent-color:var(--navy)}
 .rng b{text-align:right;color:var(--navy)}
+.rng.regel{grid-template-columns:1fr 96px 130px}
 .gross{font-size:38px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.1}
 .pfad{position:fixed;left:248px;right:0;bottom:0;background:#061a4a;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;z-index:40;font-size:14px}
 .pfad .st{display:flex;gap:6px}
@@ -230,17 +240,8 @@ table{border-collapse:collapse;width:100%}
 .minibars i{display:block;width:100%;max-width:58px;border-radius:6px 6px 0 0;background:#9fd9e6}
 .minibars i.r{background:#e39a9a}.minibars i.y{background:#ecc67f}.minibars i.g{background:#8fd0a9}
 .minibars b{font-size:12.5px;color:var(--navy)}
+.minibars.fristen-balken{height:120px;gap:6px;margin-top:8px}
 @media (max-width:1100px){.kpis,.grid4{grid-template-columns:repeat(2,1fr)}.grid2,.grid2.eq,.split{grid-template-columns:1fr}.steps,.muster{grid-template-columns:1fr}}
-@media (max-width:820px){
-  .shell{grid-template-columns:1fr}
-  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;gap:8px}
-  .brand{margin:0;padding:7px 9px}.brand b{font-size:18px}.brand svg{width:26px;height:22px}
-  .nav{display:flex;overflow-x:auto;gap:2px;width:100%;order:3}.nav a{white-space:nowrap;margin:0;padding:8px 10px;font-size:14px}
-  .side-sp,.side-foot{display:none}.wsbox{margin:0 0 0 auto;padding:6px 9px}.wsmenu{bottom:auto;top:calc(100% + 6px);left:auto;right:0;width:270px}
-  .main{padding:16px 14px 70px}.top{flex-direction:column;align-items:flex-start}.top h1{font-size:24px}
-  .kpi strong{font-size:25px}.pfad{left:0;flex-wrap:wrap}.kv{grid-template-columns:120px 1fr auto}.rng{grid-template-columns:1fr 90px}.rng span{grid-column:1 / 3}
-  .radio{grid-template-columns:1fr}.feld{grid-template-columns:104px 1fr auto 24px}
-}
 
 body:has(.pfad) .toast{bottom:74px}
 
@@ -248,14 +249,173 @@ body:has(.pfad) .toast{bottom:74px}
 
 /* SmartFolder V4 */
 .sf4-hero,.sf4-banner,.sf4-tour{background:linear-gradient(125deg,#022060 0%,#102e69 78%,#07516f 100%);color:#fff;border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 8px 24px #02206012}.sf4-hero h2,.sf4-banner h2,.sf4-tour h2{color:white;font-size:24px;margin:7px 0;letter-spacing:-.025em}.sf4-hero p,.sf4-banner p,.sf4-tour p{color:#d5e4f5;margin:4px 0 14px}.sf4-eyebrow{color:#01dbf4;font-size:11px;font-weight:700;letter-spacing:.12em;display:block}.sf4-eyebrow.ink{color:#007b91}.sf4-herohead,.sf4-sectionhead,.sf4-tour-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sf4-hero-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-top:13px}.sf4-hero-grid>div{background:#ffffff0e;border:1px solid #ffffff20;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}.sf4-hero-grid strong{font-size:clamp(21px,2.5vw,33px);color:white;letter-spacing:-.04em}.sf4-hero-grid span:not(.sf4-eyebrow){font-size:13px;font-weight:600}.sf4-hero-grid small,.sf4-tour small{font-size:11px;color:#bfd0ee}.sf4-primary,.sf4-light{border:0;padding:10px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.sf4-primary{background:#01dbf4;color:#022060}.sf4-light{background:#ffffff12;color:#fff;border:1px solid #ffffff40}.sf4-light:disabled{opacity:.4;cursor:default}.sf4-hero-grid .sf4-light{margin-top:7px;padding:7px 10px;font-size:12px}.sf4-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.sf4-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:14px 0}.sf4-metrics>div{background:#f1f6fb;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}.sf4-metrics small{color:#536580;font-size:12px}.sf4-metrics b{color:#022060;font-size:20px}.sf4-mini{width:100px;height:5px;background:#e6edf3;border-radius:5px;margin-bottom:5px}.sf4-mini i{display:block;height:100%;background:#00a9c1;border-radius:5px}.sf4-query{display:flex;gap:10px}.sf4-query input{flex:1;min-width:0}.sf4-answerhits>div{border-top:1px solid #dce4ed;padding:13px 0}.sf4-answerhits b{display:block;margin-top:5px}.sf4-answerhits p{margin:5px 0 8px}.sf4-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sf4-compare>section{min-width:0}.sf4-compare select,.sf4-dialog .inp,.sf4-dialog .sel{width:100%;max-width:100%;margin:6px 0 12px}.sf4-dialog label{display:block;margin-top:10px}.sf4-preview{border:1px solid #dce4ed;border-radius:8px;min-height:235px;max-height:430px;overflow:auto;padding:12px;background:#fafcfe}.sf4-preview pre{white-space:pre-wrap;font:inherit;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.sf4-preview iframe{width:100%;height:365px;border:0}.sf4-result{display:flex;flex-direction:column;gap:5px;background:#e2f4ec;border-radius:10px;padding:15px;margin:10px 0;color:#14523c}.sf4-result.over{background:#fff0e4;color:#8c380d}.sf4-result.under{background:#e8f1fe;color:#163f77}.sf4-result strong{font-size:28px}.sf4-over{color:#b64624!important}.sf4-tour{padding:clamp(24px,5vw,55px);min-height:420px}.sf4-tour h2{font-size:clamp(24px,4vw,40px)}.sf4-tour>strong{display:block;font-size:clamp(23px,3vw,38px);color:#01dbf4;margin:15px 0}.sf4-tour-progress{display:flex;gap:10px;margin:22px 0}.sf4-tour-progress button{width:34px;height:34px;border-radius:50%;border:1px solid #ffffff45;background:#ffffff15;color:#fff;font-weight:700;cursor:pointer}.sf4-tour-progress button.on{background:#01dbf4;color:#022060}.sf4-tour-nav{margin:35px 0 15px;border-top:1px solid #ffffff24;padding-top:16px}.sf4-tour-return{margin:0 0 12px}.side .nav{overflow-y:auto;min-height:0}.side .nav a{padding-top:8px;padding-bottom:8px}.v3-tools select{max-width:min(440px,75vw)}.sf4-compare label{display:block}.sf4-compare .sf4-metrics{grid-template-columns:1fr 1fr}.sf4-compare .sf4-metrics b{font-size:18px}#sf4-savings{scroll-margin-top:12px}
-@media(max-width:1000px){.sf4-hero-grid{grid-template-columns:1fr 1fr}.sf4-hero-grid>div:first-child{grid-column:1/-1}}@media(max-width:760px){.sf4-compare,.sf4-hero-grid{grid-template-columns:1fr}.sf4-hero-grid>div:first-child{grid-column:auto}.sf4-hero,.sf4-banner{padding:16px}.sf4-query{flex-wrap:wrap}.sf4-query input{flex-basis:100%}.side .nav{overflow:visible}.sf4-compare .sf4-metrics{grid-template-columns:1fr}.sf4-tour .v3-tools{align-items:stretch}}@media print{.sf4-hero,.sf4-banner,.sf4-tour{background:#fff;color:#022060;border:1px solid #ddd;box-shadow:none}.sf4-hero h2,.sf4-banner h2,.sf4-tour h2,.sf4-hero-grid strong,.sf4-hero p,.sf4-banner p,.sf4-hero-grid small,.sf4-tour p{color:#022060}.sf4-primary,.sf4-light,.sf4-shortcuts{display:none!important}}
+@media(max-width:1000px){.sf4-hero-grid{grid-template-columns:1fr 1fr}.sf4-hero-grid>div:first-child{grid-column:1/-1}}@media(max-width:760px){.sf4-compare,.sf4-hero-grid{grid-template-columns:1fr}.sf4-hero-grid>div:first-child{grid-column:auto}.sf4-hero,.sf4-banner{padding:16px}.sf4-query{flex-wrap:wrap}.sf4-query input{flex-basis:100%}.sf4-compare .sf4-metrics{grid-template-columns:1fr}.sf4-tour .v3-tools{align-items:stretch}}@media print{.sf4-hero,.sf4-banner,.sf4-tour{background:#fff;color:#022060;border:1px solid #ddd;box-shadow:none}.sf4-hero h2,.sf4-banner h2,.sf4-tour h2,.sf4-hero-grid strong,.sf4-hero p,.sf4-banner p,.sf4-hero-grid small,.sf4-tour p{color:#022060}.sf4-primary,.sf4-light,.sf4-shortcuts{display:none!important}}
 
 
-@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}.side,.main,.side .nav,#sicht,.top,.card,.sf4-compare,.sf4-hero-grid{min-width:0;max-width:100%}.side .nav{overflow-x:auto;overflow-y:hidden;flex:0 0 100%;width:100%}.side .nav a{flex:none}.v3-top{width:100%}.top .crumb{overflow-wrap:anywhere}.v3-tools label{min-width:0;max-width:100%}.v3-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-kpis .kpi{min-width:0;padding:12px}.v3-kpis .kpi strong{font-size:clamp(15px,4.8vw,23px);overflow-wrap:anywhere}.v3-tools .sel,.sf4-compare .sel{max-width:100%}.tblwrap{max-width:100%;overflow-x:auto}.sf4-hero-grid,.sf4-compare,.grid2,.grid2.eq{grid-template-columns:minmax(0,1fr)}.sf4-hero-grid>div:first-child{grid-column:auto}.sf4-hero-grid>div,.sf4-tour{overflow-wrap:anywhere}.sf4-sectionhead>*{min-width:0}.sf4-shortcuts .btn{white-space:normal}.toast{max-width:90vw}.sf4-tour .v3-tools button{max-width:100%;white-space:normal}}
+@media(max-width:820px){.side,.main,#sicht,.top,.card,.sf4-compare,.sf4-hero-grid{min-width:0;max-width:100%}.v3-top{width:100%}.top .crumb{overflow-wrap:anywhere}.v3-tools label{min-width:0;max-width:100%}.v3-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-kpis .kpi{min-width:0;padding:12px}.v3-kpis .kpi strong{font-size:clamp(15px,4.8vw,23px);overflow-wrap:anywhere}.v3-tools .sel,.sf4-compare .sel{max-width:100%}.tblwrap{max-width:100%;overflow-x:auto}.sf4-hero-grid,.sf4-compare,.grid2,.grid2.eq{grid-template-columns:minmax(0,1fr)}.sf4-hero-grid>div:first-child{grid-column:auto}.sf4-hero-grid>div,.sf4-tour{overflow-wrap:anywhere}.sf4-sectionhead>*{min-width:0}.sf4-shortcuts .btn{white-space:normal}.toast{max-width:90vw}.sf4-tour .v3-tools button{max-width:100%;white-space:normal}}
 
 /* V4.1 – Welcome Experience */
 .sf41-wrap{max-width:1250px;margin:0 auto;min-width:0}.sf41-welcome{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#022060,#102e69 72%,#07516f);color:white;border-radius:18px;padding:clamp(24px,4vw,52px);box-shadow:0 10px 32px #02206018}.sf41-welcome:before{content:'';position:absolute;z-index:-1;right:-170px;bottom:-210px;width:520px;height:520px;border:1px solid #01dbf460;border-radius:50%;box-shadow:0 0 0 30px #01dbf40a,0 0 0 65px #01dbf407}.sf41-brand{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.035em;font-weight:700;color:white;margin-bottom:26px}.sf41-brand svg{width:43px;height:36px}.sf41-brand em{font-style:normal;color:#01dbf4}.sf41-intro{max-width:800px}.sf41-intro h2{font-size:clamp(28px,3.6vw,50px);line-height:1.12;letter-spacing:-.045em;margin:12px 0 16px;color:white}.sf41-intro h2 span{color:#01dbf4}.sf41-intro p{max-width:650px;font-size:16px;color:#d5e4f5;line-height:1.55}.sf41-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}.sf41-benefit{background:#ffffff0b;border:1px solid #ffffff24;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px}.sf41-benefit svg{width:27px;height:27px;flex:none;color:#01dbf4}.sf41-benefit b{font-size:14px}.sf41-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sf41-actions button{min-height:43px}.sf41-foot{color:#b9cbe6;font-size:12px;margin-top:18px}.sf41-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 14px}.sf41-steps button{border:1px solid #dce4ed;background:#fff;color:#536580;border-radius:10px;padding:10px;text-align:left;font-size:12px;font-weight:600;min-width:0}.sf41-steps button span{display:block;font-size:11px;margin-bottom:3px;color:#007b91}.sf41-steps button.on{background:#022060;color:#fff;border-color:#022060}.sf41-steps button.on span{color:#01dbf4}.sf41-steps button.done{border-color:#00a9c8}.sf41-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;background:#fff;border:1px solid #dce4ed;border-radius:16px;padding:clamp(18px,3vw,34px);box-shadow:0 8px 24px #02206009}.sf41-copy h2{font-size:clamp(25px,2.8vw,38px);line-height:1.12;letter-spacing:-.035em;color:#022060;margin:8px 0 13px}.sf41-copy p{color:#536580;margin-bottom:20px;line-height:1.6}.sf41-preview{background:#f1f5fa;border:1px solid #dce4ed;border-radius:12px;overflow:hidden;min-width:0}.sf41-preview-head{background:#022060;color:white;font-size:12px;font-weight:600;padding:12px 15px;display:flex;justify-content:space-between;gap:6px;align-items:center}.sf41-preview-head span{color:#aeeef7;font-size:10px;letter-spacing:.08em}.sf41-preview-body{padding:16px;display:grid;gap:10px}.sf41-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sf41-stat{background:white;border:1px solid #e0e6ef;border-radius:9px;padding:12px;min-width:0}.sf41-stat small{display:block;font-size:11px;color:#536580}.sf41-stat b{display:block;color:#022060;font-size:clamp(18px,2vw,28px);line-height:1.3;overflow-wrap:anywhere;margin-top:4px}.sf41-stat.bad b{color:#a02b2b}.sf41-stat.cyan{background:#d8f5fa}.sf41-note{background:white;border-left:4px solid #00a9c8;padding:12px;border-radius:7px;font-size:12px;line-height:1.5;color:#243b60}.sf41-note b{display:block;color:#022060;font-size:14px;margin-bottom:4px}.sf41-bar{height:7px;border-radius:6px;background:#e0e6ef;margin-top:8px;overflow:hidden}.sf41-bar i{display:block;height:100%;background:#00a9c8;border-radius:6px}.sf41-bar.bad i{background:#b74f50}.sf41-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0;flex-wrap:wrap}.sf41-nav .btn{min-height:40px}.sf41-skip{background:none;border:0;color:#536580;text-decoration:underline;font-size:12px;padding:8px}.sf41-caption{font-size:12px;color:#536580;margin-top:10px}.sf41-card,.sf41-welcome{animation:sf41-in .22s ease-out}@keyframes sf41-in{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.sf41-card,.sf41-welcome{animation:none}}@media(max-width:950px){.sf41-benefit{align-items:flex-start;flex-direction:column}.sf41-card{grid-template-columns:1fr}}@media(max-width:600px){.sf41-benefits{grid-template-columns:1fr;gap:7px;margin:18px 0}.sf41-benefit{flex-direction:row;align-items:center;padding:10px}.sf41-brand{margin-bottom:18px;font-size:23px}.sf41-intro p{font-size:14px}.sf41-steps{display:flex;overflow-x:auto;max-width:100%;padding-bottom:3px}.sf41-steps button{flex:0 0 auto;min-width:82px}.sf41-actions button{width:100%;white-space:normal}.sf41-preview-body{padding:10px}.sf41-nav{gap:5px}.sf41-nav .btn{font-size:12px}.sf41-nav .sf41-skip{order:3;width:100%;text-align:center}.sf41-welcome{padding:21px}.sf41-card{gap:14px}.sf41-foot{font-size:11px}}.sf41-wrap button:focus-visible{outline:3px solid #00a9c8;outline-offset:3px}
 @media(max-width:600px){.shell:has(.sf41-welcome)>.side{display:none}.shell:has(.sf41-welcome)>.main{padding:12px}.sf41-intro h2{font-size:clamp(25px,7.1vw,34px)}.sf41-welcome{padding:22px}.sf41-brand{margin-bottom:20px}.sf41-benefits{margin:20px 0}.sf41-welcome .sf41-foot{margin-top:12px}}
+@media screen and (max-width:820px), screen and (max-width:1000px) and (max-height:500px) and (pointer:coarse) {
+  html{scroll-padding-top:68px}
+  .shell{display:block}
+  .side{
+    z-index:35;height:auto;min-height:60px;padding:8px 12px;gap:8px;
+    flex-direction:row;align-items:center;justify-content:space-between;
+  }
+  .brand{margin:0;padding:7px 9px;min-height:44px}
+  .brand b{font-size:18px}
+  .brand svg{width:26px;height:22px}
+  .mobile-menu{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;
+    border:1px solid #ffffff40;border-radius:9px;background:#ffffff12;color:#fff;font-weight:600;
+  }
+  .mobile-menu[aria-expanded="true"]{background:#ffffff29}
+  .side-panel{
+    display:none;position:absolute;inset:100% 0 auto;padding:0 12px 12px;background:var(--navy);
+    max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);
+    box-shadow:0 12px 22px #02206030;overflow-y:auto;overscroll-behavior:contain;
+  }
+  .mobile-menu[aria-expanded="true"] + .side-panel{display:block}
+  .side .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible}
+  .side .nav a{
+    display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;
+    margin:0;padding:8px;font-size:14px;overflow-wrap:anywhere;
+  }
+  .nav a .cnt{float:none;margin:0;flex:none}
+  .side-sp,.side-foot{display:none}
+  .wsbox{margin:8px 0 0;padding:6px 9px}
+  .wsbtn{min-height:44px}
+  .wsmenu{position:static;margin-top:6px;box-shadow:none}
+  .wsmenu button{min-height:44px}
+
+  .main{padding:16px clamp(12px,3.8vw,22px) 40px}
+  .main,.mod,.v3-dialog{overflow-wrap:anywhere}
+  .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}
+  .crumb{font-size:13px}
+  .top h1{font-size:clamp(23px,6.2vw,30px);margin-top:3px}
+  .v3-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .v3-top .btn{width:100%;height:100%;padding:8px}
+  .v3-searchbtn kbd{display:none}
+  .btn,.sf4-primary,.sf4-light,.back,.sf41-actions button,.sf41-nav button{min-height:44px;max-width:100%;white-space:normal}
+  .inp,.sel,textarea.inp,.copyarea{min-height:44px;max-width:100%;font-size:16px}
+  .card.pad,.chead,.sec,.tools,.pager{padding:12px}
+  .chead,.pager{flex-wrap:wrap;gap:8px}
+  .pager-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;width:100%}
+  .kpis,.grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi,.stat{min-width:0;padding:12px}
+  .kpi strong{font-size:clamp(18px,5.5vw,25px)}
+  .stat strong{font-size:clamp(17px,4.7vw,22px)}
+  .pill{max-width:100%;white-space:normal}
+
+  .contract-filters,.v3-filters{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;
+  }
+  .contract-filters .suche{grid-column:1 / -1;min-width:0}
+  .contract-filters .sel,.v3-filters .sel,.v3-tools>.inp,.form .inp,.form .inp.w,.form .sel{width:100%;max-width:100%}
+  .mobile-sort{display:block;padding:0 12px 12px}
+  .mobile-sort label{display:block;margin-bottom:3px;color:var(--mut);font-size:13px}
+  .mobile-sort-controls{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+  .mobile-sort .btn{padding:0;font-size:20px}
+  .mobile-sort .btn[aria-pressed="true"]{background:var(--cyanbg);border-color:#9ddce8}
+
+  .card-table{display:block}
+  .card-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .card-table tbody{display:grid;gap:10px;padding:0 12px 12px}
+  .card-table .mobile-card-row{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:12px;
+    border:1px solid var(--line);border-radius:11px;background:#fafcfe;
+  }
+  .card-table .mobile-card-row td{
+    display:block;min-width:0;padding:0;border:0;text-align:left;font-size:14px;overflow-wrap:anywhere;
+  }
+  .card-table .mobile-card-row:hover td{background:none}
+  .card-table .mobile-card-row .mobile-cell-title,.card-table .mobile-cell-wide{grid-column:1 / -1}
+  .card-table .mobile-card-row .mobile-cell-title{padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .mobile-cell-label{display:block;margin-bottom:3px;color:var(--mut);font-size:12px;font-weight:600}
+  .card-table td small:empty{display:none}
+  .card-table .contract-link{
+    position:relative;display:block;padding:3px 20px 3px 0;min-height:28px;
+    color:var(--navy);font-size:16px;font-weight:700;
+  }
+  .card-table .contract-link::after{
+    content:"";position:absolute;right:4px;top:10px;width:7px;height:7px;
+    border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);
+  }
+
+  .v3-tools>*{min-width:0;max-width:100%}
+  .v3-month-nav{display:flex;gap:6px}
+  .form label{flex:1 1 124px;min-width:0;max-width:100%}
+  .form label:has(#rc-v){flex-basis:100%}
+  .form .btn{flex:1 1 auto}
+  .card .tblwrap{scrollbar-width:thin}
+  .contract-details{grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+  .contract-details .k{grid-column:1 / -1;padding-bottom:2px}
+  .contract-details .k + div,.contract-details .k + div + div{border-top:0;padding-top:0}
+  .kv.rollen{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .rng{grid-template-columns:minmax(0,1fr) auto}
+  .rng>span:first-child{grid-column:1 / -1}
+  .rng.regel{grid-template-columns:minmax(0,110px) minmax(0,1fr)}
+  .minibars{min-width:0;overflow-x:auto}
+  .minibars div{min-width:24px}
+  .tl{height:auto;display:flex;flex-wrap:wrap;gap:4px 12px;padding-top:44px}
+  .tl .lb{position:static;white-space:normal}
+  .tl .lb,.tl .lb.l,.tl .lb.rr{transform:none}
+  .chead .seg{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,82px),1fr))}
+  .chead .seg button{min-height:44px;padding:6px;text-align:center;white-space:nowrap;border:0}
+  .v3-reminders{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+  body:has(.ovl){overflow:hidden}
+  .ovl{padding:8px;overscroll-behavior:contain}
+  .mod{display:flex;flex-direction:column;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .mod header,.mod .body,.mod footer,.v3-dialog{padding:12px}
+  .mod header,.mod footer{flex:none}
+  .mod header,.v3-dialog header{gap:8px}
+  .mod header h2,.v3-dialog header h2{min-width:0;font-size:18px}
+  .mod .body{min-height:0;overflow:auto;overscroll-behavior:contain}
+  .mod .x{display:grid;place-items:center;flex:none;box-sizing:border-box;width:44px;height:44px;padding:0}
+  .mod footer,.v3-dialog header{flex-wrap:wrap;gap:8px}
+  .mod footer .mod-actions{display:contents}
+  .mod footer .mut{flex-basis:100%;order:-1}
+  .mod footer .btn{flex:1 1 auto}
+  .mod .drop{padding:14px}
+  .mod .drop .btn{display:inline-flex;align-items:center}
+  .mod .doc{max-height:220px}
+  .doc pre{padding:12px;overflow-wrap:anywhere}
+  .radio{grid-template-columns:1fr}
+  .feld{grid-template-columns:minmax(0,1fr) auto 34px;gap:5px 8px}
+  .feld.edit-field{grid-template-columns:minmax(0,1fr)}
+  .feld>label,.feld .hin{grid-column:1 / -1}
+  .feld .inp{grid-row:2;grid-column:1}
+  .feld .konf{grid-row:2;grid-column:2}
+  .feld input[type=checkbox]{grid-row:2;grid-column:3;justify-self:center;width:26px;height:26px}
+  .feld .hin{margin-top:0}
+  .v3-dialog{width:min(900px,calc(100% - 16px));max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .pfad{left:0;flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .pfad p{flex-basis:100%;order:1;font-size:13px}
+  .pfad > span{display:none}
+  .pfad .st button,.pfad .x{box-sizing:border-box;min-width:44px;min-height:44px;text-align:center}
+  .pfad .x{margin-left:auto}
+  .shell:has(+.pfad) .main{padding-bottom:150px}
+  body:has(.pfad) .toast{bottom:144px}
+}
+
+@media screen and (max-width:600px) {
+  .v3-calendar-tools h2{flex-basis:100%}
+  .minibars.fristen-balken{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:105px;height:auto}
+  .v3-cal{grid-template-columns:minmax(0,1fr);gap:6px}
+  .v3-cal>b,.v3-day:not(.with-events){display:none}
+  .v3-day.with-events{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:5px 8px;padding:8px}
+  .v3-day.with-events>b{grid-row:1;grid-column:1;text-align:center;padding:10px 0;color:var(--navy)}
+  .v3-day.with-events button,.v3-day.with-events small{grid-column:2}
+  .v3-day.with-events button{
+    min-height:44px;margin:0;padding:7px 9px;border-radius:7px;font-size:14px;white-space:normal;overflow-wrap:anywhere;
+  }
+  .v3-month-empty{display:block;color:var(--mut)}
+  .sf41-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible}
+  .sf41-steps button{min-width:0;min-height:44px;padding:7px 3px;text-align:center;font-size:clamp(11px,3vw,12px)}
+}
 </style>
 </head>
 <body>
@@ -1005,6 +1165,9 @@ if (typeof module !== 'undefined') {
 const LOGO = '<svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h9.2a4 4 0 0 1 2.9 1.2l2.6 2.7H37a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#01dbf4"/><path d="M12.5 19.5l6 6.3L31.5 13" fill="none" stroke="#022060" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PAKETE = { Starter: { preis: 149, max: 150, nutzer: '3 Nutzende' }, Business: { preis: 299, max: 600, nutzer: '10 Nutzende' }, Professional: { preis: 599, max: 2000, nutzer: 'unbeschränkt' } };
 const SEITE = 15;
+const mobileAnsicht = window.matchMedia(
+  'screen and (max-width:820px), screen and (max-width:1000px) and (max-height:500px) and (pointer:coarse)'
+);
 
 /* Stichtag: normalerweise heute. Mit ?stichtag=2026-12-07 in der Adresse lässt sich ein fester Tag setzen (für Proben und Screenshots). */
 function stichtag() {
@@ -1014,7 +1177,7 @@ function stichtag() {
 const A = {
   h: stichtag(), ws: 'demo', B: {}, route: 'uebersicht', arg: null,
   f: { q: '', art: '', aktion: '', lieferant: '', seite: 1, sort: 'frist', dir: 1 },
-  fenster: 60, wsOffen: false, modal: null, pfad: null, toastT: null,
+  fenster: 60, menueOffen: false, wsOffen: false, modal: null, pfad: null, toastT: null,
   nr: { vertraege: 300, wert: 8000, quote: 1, stunden: 4 }
 };
 const W = () => A.B[A.ws];
@@ -1047,14 +1210,34 @@ function tageText(t) { return t == null ? '–' : t < 0 ? 'vor ' + (-t) + (t ===
 function sgText(b, c) { return b.L.ist == null ? '<span class="mut">offen</span>' : pz(b.L.ist) + ' <span class="mut">(' + (c.soll == null ? '–' : pz(c.soll)) + ')</span>'; }
 function mkText(b) { const v = b.K.proJahr; return v == null ? '<span class="mut">offen</span>' : v > 0 ? '<span class="neg">+' + chf(v) + '</span>' : v < 0 ? '−' + chf(-v) : '0'; }
 function konfBadge(k) { if (k == null) return ''; const p = Math.round(k * 100); return '<span class="konf ' + (k >= 0.9 ? 'h' : k >= 0.7 ? 'm' : 'l') + '" title="Sicherheitswert der Erfassung">' + p + NBSP + '%</span>'; }
+const VERTRAGSSPALTEN = {
+  titel: 'Vertrag', lieferant: 'Lieferant', preis: 'CHF pro Jahr', ist: 'Servicegrad (Soll)',
+  mehr: 'Mehrkosten CHF p.' + NBSP + 'a.', frist: 'Kündigung bis', aktion: 'Empfehlung'
+};
+const KOPF = '<tr role="row">' + Object.entries(VERTRAGSSPALTEN).map(([k, titel]) =>
+  '<th role="columnheader" scope="col" data-sort="' + k + '"' +
+  (['preis', 'ist', 'mehr'].includes(k) ? ' class="r"' : '') + '>' + titel + '</th>'
+).join('') + '</tr>';
+function kartenZelle(titel, inhalt, klasse = '') {
+  return '<td role="cell"' + (klasse ? ' class="' + klasse + '"' : '') + '>' +
+    '<span class="mobile-cell-label" aria-hidden="true">' + titel + '</span>' + inhalt + '</td>';
+}
+function vertragsLink(c, symbol = '') {
+  return '<a class="contract-link" href="#vertrag-' + esc(c.id) + '">' + symbol + esc(c.titel) + '</a>';
+}
 function zeilen(liste) {
   return liste.map(({ c, b }) =>
-    '<tr class="klick" data-go="vertrag-' + c.id + '"><td>' + esc(c.titel) + '<small>' + esc(c.objekt || '') + (c.ort ? ' · ' + esc(c.ort) : '') + '</small></td>' +
-    '<td>' + esc(c.lieferant) + '</td><td class="r">' + chf(c.preis) + '</td><td class="r">' + sgText(b, c) + '</td><td class="r">' + mkText(b) + '</td>' +
-    '<td>' + (b.F.kuendBis ? datum(b.F.kuendBis) + '<small>' + tageText(b.F.tage) + '</small>' : '–') + '</td>' +
-    '<td>' + pille(b.aktion) + (c.entscheid ? '<small>Entscheid: ' + AKTIONEN[c.entscheid.aktion].l + '</small>' : '') + '</td></tr>').join('');
+    '<tr role="row" class="klick mobile-card-row" data-go="vertrag-' + c.id + '">' +
+    '<td role="cell" class="mobile-cell-title">' + vertragsLink(c) +
+    '<small>' + esc(c.objekt || '') + (c.ort ? ' · ' + esc(c.ort) : '') + '</small></td>' +
+    kartenZelle(VERTRAGSSPALTEN.lieferant, esc(c.lieferant)) +
+    kartenZelle(VERTRAGSSPALTEN.preis, chf(c.preis), 'r') +
+    kartenZelle(VERTRAGSSPALTEN.ist, sgText(b, c), 'r') +
+    kartenZelle(VERTRAGSSPALTEN.mehr, mkText(b), 'r') +
+    kartenZelle(VERTRAGSSPALTEN.frist, b.F.kuendBis ? datum(b.F.kuendBis) + '<small>' + tageText(b.F.tage) + '</small>' : '–') +
+    kartenZelle(VERTRAGSSPALTEN.aktion, pille(b.aktion) + (c.entscheid ? '<small>Entscheid: ' + AKTIONEN[c.entscheid.aktion].l + '</small>' : '')) +
+    '</tr>').join('');
 }
-const KOPF = '<tr><th data-sort="titel">Vertrag</th><th data-sort="lieferant">Lieferant</th><th class="r" data-sort="preis">CHF pro Jahr</th><th class="r" data-sort="ist">Servicegrad (Soll)</th><th class="r" data-sort="mehr">Mehrkosten CHF p.' + NBSP + 'a.</th><th data-sort="frist">Kündigung bis</th><th data-sort="aktion">Empfehlung</th></tr>';
 function alle() { const w = W(); return w.vertraege.map(c => ({ c, b: bewerte(c, w.regeln, A.h) })); }
 
 /* ---------- Rahmen ---------- */
@@ -1064,13 +1247,15 @@ function rahmen(inhalt, K) {
   const nav = [['uebersicht', 'Übersicht'], ['vertraege', 'Verträge'], ['fristen', 'Fristen'], ['lieferanten', 'Lieferanten'], ['rechnungen', 'Rechnungskontrolle'], ['berichte', 'Berichte'], ['einstellungen', 'Einstellungen']];
   const aktiv = A.route === 'vertrag' ? 'vertraege' : A.route === 'lieferant' ? 'lieferanten' : A.route;
   const cnt = { fristen: K.fristenOhne || '' };
-  return '<div class="shell"><aside class="side"><a class="brand" href="#uebersicht">' + LOGO + '<b>Smart<i>Folder</i></b></a><nav class="nav">' +
-    nav.map(n => '<a href="#' + n[0] + '"' + (aktiv === n[0] ? ' class="on"' : '') + '>' + n[1] + (cnt[n[0]] ? '<span class="cnt">' + cnt[n[0]] + '</span>' : '') + '</a>').join('') +
-    '</nav><div class="side-sp"></div><div class="wsbox"><small>Arbeitsbereich</small><button class="wsbtn" data-act="ws-toggle">' + esc(w.name) + '</button>' +
+  return '<div class="shell"><aside class="side"><a class="brand" href="#uebersicht">' + LOGO + '<b>Smart<i>Folder</i></b></a>' +
+    '<button type="button" class="mobile-menu" aria-controls="app-navigation" aria-expanded="' + A.menueOffen + '"><span aria-hidden="true">☰</span> Menü</button>' +
+    '<div class="side-panel" id="app-navigation"><nav class="nav" aria-label="Hauptnavigation">' +
+    nav.map(n => '<a href="#' + n[0] + '"' + (aktiv === n[0] ? ' class="on" aria-current="page"' : '') + '>' + n[1] + (cnt[n[0]] ? '<span class="cnt">' + cnt[n[0]] + '</span>' : '') + '</a>').join('') +
+    '</nav><div class="side-sp"></div><div class="wsbox"><small>Arbeitsbereich</small><button class="wsbtn" data-act="ws-toggle" aria-expanded="' + A.wsOffen + '">' + esc(w.name) + '</button>' +
     (A.wsOffen ? '<div class="wsmenu"><button data-act="ws-demo"><b>Immobilienverwaltung Muster AG</b><span>Beispielportfolio mit 912 Verträgen</span></button>' +
       '<button data-act="ws-leer"><b>Neuer Arbeitsbereich</b><span>leer, alles selbst erfassen</span></button><hr><button data-act="ws-reset"><span>Neuen Arbeitsbereich zurücksetzen</span></button>' +
       (A.ws === 'demo' ? '<button data-act="pfad-on"><span>Präsentationspfad einblenden (Taste P)</span></button>' : '') + '</div>' : '') +
-    '</div><div class="side-foot" title="Geplante Funktionen der SaaS-Version. V3 speichert Daten lokal und hat keine Anmeldung.">Datenhosting Schweiz · geplant<br>Zwei-Faktor-Login · geplant</div></aside>' +
+    '</div><div class="side-foot" title="Geplante Funktionen der SaaS-Version. V3 speichert Daten lokal und hat keine Anmeldung.">Datenhosting Schweiz · geplant<br>Zwei-Faktor-Login · geplant</div></div></aside>' +
     '<main class="main"><div class="top"><div><div class="crumb">' + esc(w.name) + ' · ' + K.objekte + (K.objekte === 1 ? ' Liegenschaft' : ' Liegenschaften') + ' · Stand heute</div><h1>' + (A.titel || TITEL[A.route]) + '</h1></div>' +
     '<button class="btn pri big" data-act="upload">+ Vertrag hochladen</button></div><div id="sicht">' + inhalt + '</div></main></div>' + pfadLeiste();
 }
@@ -1149,8 +1334,15 @@ function listeHtml() {
   if (A.f.seite > seiten) A.f.seite = seiten;
   const von = (A.f.seite - 1) * SEITE, teil = L.slice(von, von + SEITE);
   const summe = L.reduce((s, x) => s + x.c.preis, 0);
-  return '<div class="tblwrap"><table class="tbl dicht"><thead>' + KOPF + '</thead><tbody>' + (teil.length ? zeilen(teil) : '<tr><td colspan="7"><div class="leerhin"><b>Keine Verträge gefunden</b>Filter anpassen oder einen Vertrag hochladen.</div></td></tr>') + '</tbody></table></div>' +
-    '<div class="pager"><span>' + chf(n) + (n === 1 ? ' Vertrag' : ' Verträge') + ' · CHF ' + chf(summe) + ' pro Jahr</span><span>' +
+  const sortierung = Object.entries(VERTRAGSSPALTEN).map(([k, titel]) =>
+    '<option value="' + k + '"' + (A.f.sort === k ? ' selected' : '') + '>' + titel + '</option>'
+  ).join('');
+  return '<div class="mobile-sort"><label for="f-sort">Sortieren nach</label><div class="mobile-sort-controls">' +
+    '<select class="sel" id="f-sort">' + sortierung + '</select>' +
+    '<button class="btn" type="button" id="f-richtung" data-act="sort-richtung" aria-label="Sortierreihenfolge umkehren" aria-pressed="' + (A.f.dir < 0) + '">⇅</button></div></div>' +
+    '<div class="tblwrap"><table class="tbl dicht card-table" role="table"><thead role="rowgroup">' + KOPF + '</thead><tbody role="rowgroup">' +
+    (teil.length ? zeilen(teil) : '<tr role="row"><td role="cell" colspan="7"><div class="leerhin"><b>Keine Verträge gefunden</b>Filter anpassen oder einen Vertrag hochladen.</div></td></tr>') + '</tbody></table></div>' +
+    '<div class="pager"><span>' + chf(n) + (n === 1 ? ' Vertrag' : ' Verträge') + ' · CHF ' + chf(summe) + ' pro Jahr</span><span class="pager-controls">' +
     '<button class="btn sm ghost" data-act="seite" data-n="' + (A.f.seite - 1) + '"' + (A.f.seite <= 1 ? ' disabled' : '') + '>← zurück</button> Seite ' + A.f.seite + ' von ' + seiten +
     ' <button class="btn sm ghost" data-act="seite" data-n="' + (A.f.seite + 1) + '"' + (A.f.seite >= seiten ? ' disabled' : '') + '>weiter →</button></span></div>';
 }
@@ -1158,7 +1350,7 @@ function vVertraege() {
   const w = W(), f = A.f;
   const arten = [...new Set(w.vertraege.map(c => c.art))].sort(), lfs = [...new Set(w.vertraege.map(c => c.lieferant))].sort();
   const opt = (arr, akt, leer) => '<option value="">' + leer + '</option>' + arr.map(a => '<option' + (a === akt ? ' selected' : '') + '>' + esc(a) + '</option>').join('');
-  return '<div class="card"><div class="tools"><input class="inp suche" id="f-q" placeholder="Vertrag, Lieferant oder Objekt suchen" value="' + esc(f.q) + '">' +
+  return '<div class="card"><div class="tools contract-filters"><input class="inp suche" id="f-q" aria-label="Vertrag, Lieferant oder Objekt suchen" placeholder="Vertrag, Lieferant oder Objekt suchen" value="' + esc(f.q) + '">' +
     '<select class="sel" id="f-art">' + opt(arten, f.art, 'Alle Vertragsarten') + '</select>' +
     '<select class="sel" id="f-aktion"><option value="">Alle Empfehlungen</option>' + Object.keys(AKTIONEN).map(a => '<option value="' + a + '"' + (f.aktion === a ? ' selected' : '') + '>' + AKTIONEN[a].l + '</option>').join('') + '</select>' +
     '<select class="sel" id="f-lieferant">' + opt(lfs, f.lieferant, 'Alle Lieferanten') + '</select>' +
@@ -1223,7 +1415,7 @@ function vVertrag(K) {
       : '<p class="mut">Noch keine Rechnung erfasst. Soll je ' + ({ 1: 'Monat', 3: 'Quartal', 6: 'Halbjahr', 12: 'Jahr' }[RHYTHMUS[c.rhythmus] || 12]) + ': CHF ' + chf(c.preis * (RHYTHMUS[c.rhythmus] || 12) / 12, 2) + '.</p>') +
     '<div class="form"><label>Periode<input class="inp" id="r-per" placeholder="z. B. Okt 2026"></label><label>Rechnungsdatum<input class="inp w" id="r-dat" type="text" inputmode="numeric" placeholder="TT.MM.JJJJ" value="' + datum(A.h) + '"></label><label>Umfang<select class="sel" id="r-mon">' + [[1, '1 Monat'], [3, '1 Quartal'], [6, '1 Halbjahr'], [12, '1 Jahr']].map(o => '<option value="' + o[0] + '"' + ((RHYTHMUS[c.rhythmus] || 12) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><label>Betrag CHF<input class="inp" id="r-bet" type="number" min="0" step="0.05" placeholder="' + (c.preis * (RHYTHMUS[c.rhythmus] || 12) / 12).toFixed(2) + '"></label>' +
     '<button class="btn pri" data-act="add-rechnung" data-id="' + c.id + '">Rechnung prüfen und erfassen</button><button class="btn" data-act="import" data-id="' + c.id + '" data-art="rechnung">Importieren</button></div></div>' +
-    '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3>Vertragsdaten (Sollwerte)</h3><button class="btn sm" data-act="edit" data-id="' + c.id + '">Bearbeiten</button></div><div class="kv">' +
+    '<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3>Vertragsdaten (Sollwerte)</h3><button class="btn sm" data-act="edit" data-id="' + c.id + '">Bearbeiten</button></div><div class="kv contract-details">' +
     kv('Lieferant', '<a href="#lieferant-' + slug(c.lieferant) + '">' + esc(c.lieferant) + '</a>', 'lieferant') + kv('Objekt', esc(c.objekt || '–') + (c.ort ? ', ' + esc(c.ort) : ''), 'objekt') + kv('Vertragsart', esc(c.art), 'art') +
     kv('Preis pro Jahr', 'CHF ' + chf(c.preis) + ' (exkl. MWST), Rechnung ' + esc(c.rhythmus), 'preis') + kv('Servicegrad Soll', c.soll == null ? 'nicht vereinbart' : pz(c.soll), 'soll') +
     kv('Kündigungsfrist', c.fristTage + ' Tage auf das Vertragsende', 'fristTage') + kv('Vertragsende', c.ende ? datumLang(c.ende) : '–', 'ende') + kv('Automatische Verlängerung', c.verlaengMonate ? 'um ' + c.verlaengMonate + ' Monate' : 'keine', 'verlaengMonate') +
@@ -1241,14 +1433,25 @@ function vFristen() {
   const monate = []; for (let i = 0; i < 12; i++) { const d = new Date(A.h.getFullYear(), A.h.getMonth() + i, 1); monate.push({ d, n: 0, o: 0 }); }
   for (const x of L) { const k = x.b.F.kuendBis; const i = (k.getFullYear() - A.h.getFullYear()) * 12 + k.getMonth() - A.h.getMonth(); if (i >= 0 && i < 12 && x.b.F.tage >= 0) { monate[i].n++; if (x.b.aktion !== 'weiter' && !x.c.entscheid) monate[i].o++; } }
   const mx = Math.max(1, ...monate.map(m => m.n));
-  const zeile = ({ c, b }) => '<tr class="klick" data-go="vertrag-' + c.id + '"><td><span class="dot ' + b.aF + '"></span>' + esc(c.titel) + '<small>' + esc(c.lieferant) + '</small></td><td>' + datum(b.F.kuendBis) + '</td><td class="r"><b>' + (b.F.tage < 0 ? '−' + (-b.F.tage) : b.F.tage) + '</b></td><td>' + datum(b.F.ende) + '</td><td>' + (c.verlaengMonate ? '+' + c.verlaengMonate + ' Monate' : '–') + '</td><td class="r">' + chf(c.preis) + '</td><td>' + (c.entscheid ? '<span class="pill gruen">' + AKTIONEN[c.entscheid.aktion].l + '</span>' : '<span class="pill grau">offen</span>') + '</td><td>' + pille(b.aktion) + '</td></tr>';
-  const kopf = '<thead><tr><th>Vertrag</th><th>Kündigung bis</th><th class="r">Tage</th><th>Vertragsende</th><th>Verlängerung</th><th class="r">CHF pro Jahr</th><th>Entscheid</th><th>Empfehlung</th></tr></thead>';
+  const spalten = ['Vertrag', 'Kündigung bis', 'Tage', 'Vertragsende', 'Verlängerung', 'CHF pro Jahr', 'Entscheid', 'Empfehlung'];
+  const zeile = ({ c, b }) => '<tr class="klick mobile-card-row" role="row" data-go="vertrag-' + c.id + '">' +
+    '<td role="cell" class="mobile-cell-title">' + vertragsLink(c, '<span class="dot ' + b.aF + '"></span>') + '<small>' + esc(c.lieferant) + '</small></td>' +
+    kartenZelle(spalten[1], datum(b.F.kuendBis)) +
+    kartenZelle(spalten[2], '<b>' + (b.F.tage < 0 ? '−' + (-b.F.tage) : b.F.tage) + '</b>', 'r') +
+    kartenZelle(spalten[3], datum(b.F.ende)) +
+    kartenZelle(spalten[4], c.verlaengMonate ? '+' + c.verlaengMonate + ' Monate' : '–') +
+    kartenZelle(spalten[5], chf(c.preis), 'r') +
+    kartenZelle(spalten[6], c.entscheid ? '<span class="pill gruen">' + AKTIONEN[c.entscheid.aktion].l + '</span>' : '<span class="pill grau">offen</span>') +
+    kartenZelle(spalten[7], pille(b.aktion)) + '</tr>';
+  const kopf = '<thead role="rowgroup"><tr role="row">' + spalten.map((titel, i) =>
+    '<th scope="col" role="columnheader"' + (i === 2 || i === 5 ? ' class="r"' : '') + '>' + titel + '</th>'
+  ).join('') + '</tr></thead>';
   return '<div class="card pad"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap"><div><h2>Kündigungstermine der nächsten zwölf Monate</h2><p class="mut" style="font-size:13.5px">Anzahl Verträge je Monat. Dunkel: Verträge mit Abweichung und ohne Entscheid.</p></div></div>' +
-    '<div class="minibars" style="height:120px;gap:6px;margin-top:8px">' + monate.map(m => '<div><b>' + (m.n || '') + '</b><i style="height:' + (m.n ? Math.max(4, m.n / mx * 78) : 2) + 'px;background:linear-gradient(to top,#022060 ' + (m.n ? m.o / m.n * 100 : 0) + '%,#9fd9e6 0)"></i>' + MONATE[m.d.getMonth()].slice(0, 3) + '</div>').join('') + '</div></div>' +
-    (verpasst.length ? '<div class="card"><div class="chead"><div><h2>Frist verpasst</h2><p>Die Kündigungsfrist ist abgelaufen. Der Vertrag verlängert sich, wenn nichts vereinbart wird.</p></div></div><div class="tblwrap"><table class="tbl dicht">' + kopf + '<tbody>' + verpasst.map(zeile).join('') + '</tbody></table></div></div>' : '') +
+    '<div class="minibars fristen-balken">' + monate.map(m => '<div><b>' + (m.n || '') + '</b><i style="height:' + (m.n ? Math.max(4, m.n / mx * 78) : 2) + 'px;background:linear-gradient(to top,#022060 ' + (m.n ? m.o / m.n * 100 : 0) + '%,#9fd9e6 0)"></i>' + MONATE[m.d.getMonth()].slice(0, 3) + '</div>').join('') + '</div></div>' +
+    (verpasst.length ? '<div class="card"><div class="chead"><div><h2>Frist verpasst</h2><p>Die Kündigungsfrist ist abgelaufen. Der Vertrag verlängert sich, wenn nichts vereinbart wird.</p></div></div><div class="tblwrap"><table class="tbl dicht card-table" role="table">' + kopf + '<tbody role="rowgroup">' + verpasst.map(zeile).join('') + '</tbody></table></div></div>' : '') +
     '<div class="card"><div class="chead"><div><h2>' + imFenster.length + (imFenster.length === 1 ? ' Kündigungsfrist' : ' Kündigungsfristen') + (n ? ' in den nächsten ' + n + ' Tagen' : ' insgesamt') + '</h2><p>Interne Fristenanzeige; keine automatische externe Benachrichtigung.</p></div>' +
     '<div class="seg">' + [30, 60, 90, 180, 365, 0].map(x => '<button data-act="fenster" data-n="' + x + '"' + (n === x ? ' class="on"' : '') + '>' + (x ? x + ' Tage' : 'alle') + '</button>').join('') + '</div></div>' +
-    '<div class="tblwrap"><table class="tbl dicht">' + kopf + '<tbody>' + (imFenster.length ? imFenster.slice(0, 60).map(zeile).join('') : '<tr><td colspan="8"><div class="leerhin"><b>Keine Frist in diesem Zeitraum</b></div></td></tr>') + '</tbody></table></div>' +
+    '<div class="tblwrap"><table class="tbl dicht card-table" role="table">' + kopf + '<tbody role="rowgroup">' + (imFenster.length ? imFenster.slice(0, 60).map(zeile).join('') : '<tr role="row"><td role="cell" colspan="8"><div class="leerhin"><b>Keine Frist in diesem Zeitraum</b></div></td></tr>') + '</tbody></table></div>' +
     (imFenster.length > 60 ? '<div class="pager"><span>Die ersten 60 von ' + imFenster.length + ' Fristen. Weitere über die Vertragsliste (sortiert nach «Kündigung bis»).</span></div>' : '') + '</div>';
 }
 
@@ -1271,7 +1474,7 @@ function vLieferant() {
   return '<button class="back" data-go="lieferanten">← Alle Lieferanten</button><div class="grid4">' +
     st('Lieferanten-Score', l.score == null ? '–' : l.score + ' / 100', l.score == null ? 'noch keine Ist-Daten' : l.score >= 90 ? 'Ziel erreicht' : 'unter dem Ziel von 90') + st('Verträge', l.n, 'CHF ' + chf(l.volumen) + ' pro Jahr') +
     st('Servicegrad Ist / Soll', l.ist == null ? '–' : pz(l.ist, 1) + ' / ' + pz(l.soll, 1), l.rekl + ' Reklamationen in 12 Monaten') + st('Mehrkosten', 'CHF ' + chf(l.mehr), 'pro Jahr über Vertragspreis') + '</div>' +
-    '<div class="card"><div class="tblwrap"><table class="tbl dicht"><thead>' + KOPF.replace(/ data-sort="[a-z]+"/g, '') + '</thead><tbody>' + zeilen(v.slice(0, 80)) + '</tbody></table></div></div>';
+    '<div class="card"><div class="tblwrap"><table class="tbl dicht card-table" role="table"><thead role="rowgroup">' + KOPF.replace(/ data-sort="[a-z]+"/g, '') + '</thead><tbody role="rowgroup">' + zeilen(v.slice(0, 80)) + '</tbody></table></div></div>';
 }
 
 /* ---------- Rechnungskontrolle ---------- */
@@ -1337,7 +1540,7 @@ function nrNeu() {
 /* ---------- Einstellungen ---------- */
 function vEinstellungen(K) {
   const w = W(), R = w.regeln;
-  const r = (k, label, einheit) => '<div class="rng" style="grid-template-columns:1fr 96px 130px"><span>' + label + '</span><input class="inp" type="number" step="0.5" min="0" data-regel="' + k + '" value="' + R[k] + '" style="width:96px"><span class="mut">' + einheit + '</span></div>';
+  const r = (k, label, einheit) => '<div class="rng regel"><span>' + label + '</span><input class="inp" type="number" step="0.5" min="0" data-regel="' + k + '" value="' + R[k] + '" style="width:96px"><span class="mut">' + einheit + '</span></div>';
   return '<div class="grid2 eq"><div class="card pad"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Prüfregeln</h2><button class="btn sm" data-act="regeln-std">Standard</button></div><p class="mut" style="font-size:13.5px;margin:2px 0 8px">Schwellen ändern: Ampeln, Empfehlungen und Kennzahlen rechnen sofort neu.</p>' +
     r('leistGelb', 'Servicegrad: Toleranz unter Soll', 'Prozentpunkte') + r('leistRot', 'Servicegrad: rot ab', 'Prozentpunkten') + r('leistKrit', 'Servicegrad: Kündigung empfohlen ab', 'Prozentpunkten') +
     r('kostGelb', 'Rechnung: Toleranz über Vertragspreis', 'Prozent') + r('kostRot', 'Rechnung: rot ab', 'Prozent') + r('reklGelb', 'Reklamationen: gelb ab', 'pro 12 Monate') + r('reklRot', 'Reklamationen: rot ab', 'pro 12 Monate') +
@@ -1348,7 +1551,7 @@ function vEinstellungen(K) {
     '<p class="mut" style="font-size:13.5px;margin-top:8px">' + chf(K.n) + ' von ' + chf(PAKETE[w.paket].max) + ' Verträgen genutzt.' + (K.n > PAKETE[w.paket].max ? ' <span class="neg">Limit überschritten, bitte grösseres Paket wählen.</span>' : '') + '</p></div>' +
     '<div class="card pad"><h2>Branchenvorlagen</h2><p class="mut" style="font-size:13.5px;margin:2px 0 8px">Vorlagen legen je Vertragsart fest, welche Sollwerte erwartet und geprüft werden.</p><div class="tblwrap"><table class="tbl dicht"><thead><tr><th>Vertragsart</th><th class="r">Servicegrad</th><th class="r">Kündigungsfrist</th><th>Rechnung</th></tr></thead><tbody>' +
     ARTEN.slice(0, 8).map(a => '<tr><td>' + a.l + '</td><td class="r">' + pz(a.soll[a.soll.length - 1]) + '</td><td class="r">' + a.frist[0] + ' Tage</td><td>' + a.rh + '</td></tr>').join('') + '</tbody></table></div></div>' +
-    '<div class="card pad"><h2>Sicherheit und Rollen</h2><div class="kv" style="grid-template-columns:170px 1fr;margin-top:6px"><div class="k" style="border-top:0">Beispielrolle</div><div style="border-top:0">' + esc(w.nutzer.name) + ', ' + esc(w.nutzer.rolle) + ' (Freigabe von Entscheiden)</div><div class="k">Datenstandort</div><div>Lokal im Browser; kein Server-Datenspeicher</div><div class="k">Anmeldung</div><div>Nicht implementiert</div><div class="k">Protokoll</div><div>Jede Erfassung, Bestätigung und jeder Entscheid wird festgehalten</div></div>' +
+    '<div class="card pad"><h2>Sicherheit und Rollen</h2><div class="kv rollen" style="margin-top:6px"><div class="k" style="border-top:0">Beispielrolle</div><div style="border-top:0">' + esc(w.nutzer.name) + ', ' + esc(w.nutzer.rolle) + ' (Freigabe von Entscheiden)</div><div class="k">Datenstandort</div><div>Lokal im Browser; kein Server-Datenspeicher</div><div class="k">Anmeldung</div><div>Nicht implementiert</div><div class="k">Protokoll</div><div>Jede Erfassung, Bestätigung und jeder Entscheid wird festgehalten</div></div>' +
     '<p class="note"><b>Prototyp:</b> Dieser Prototyp läuft vollständig im Browser. Firmen, Objekte und Zahlen des Beispielportfolios sind frei erfunden. Die Vertragserfassung arbeitet hier mit festen Erkennungsregeln, im Produkt übernimmt dies ein KI- und Texterkennungsdienst.</p></div></div></div>';
 }
 
@@ -1402,26 +1605,26 @@ function dokHtml(text, F, akt) {
 function mUpload(M) {
   if (M.schritt === 1) {
     const mu = musterVertraege(A.h);
-    return '<div class="mod"><header><h2>Vertrag hochladen</h2><button class="x" data-act="modal-x">×</button></header><div class="body">' +
-      '<div class="drop" id="drop"><b>Vertrag hier ablegen oder auswählen</b>PDF mit Text oder Textdatei. Die Datei bleibt in Ihrem Browser.<br><br><label class="btn pri" style="display:inline-block">Datei auswählen<input type="file" id="datei" accept=".pdf,.txt,application/pdf,text/plain" hidden></label></div>' +
+    return '<div class="mod"><header><h2>Vertrag hochladen</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body">' +
+      '<div class="drop" id="drop"><b>Vertrag hier ablegen oder auswählen</b>PDF mit Text oder Textdatei. Die Datei bleibt in Ihrem Browser.<br><br><label class="btn pri">Datei auswählen<input type="file" id="datei" accept=".pdf,.txt,application/pdf,text/plain" hidden></label></div>' +
       (M.fehler ? '<p class="note" style="background:#fff8f0;color:var(--warn)">' + esc(M.fehler) + '</p>' : '') +
       '<h3 style="margin:18px 0 4px;color:var(--navy);font-size:14px">Mustervertrag verwenden</h3><div class="muster">' + mu.map(x => '<button data-act="muster" data-id="' + x.id + '"><b>' + esc(x.name) + '</b><span>' + esc(x.datei) + ' · ' + x.seiten + ' Seiten</span></button>').join('') + '</div>' +
       '<h3 style="margin:18px 0 6px;color:var(--navy);font-size:14px">Oder Vertragstext einfügen</h3><textarea class="inp" id="roh" style="width:100%;height:92px" placeholder="Text aus einem Vertrag hier einfügen"></textarea>' +
-      '</div><footer><span style="display:flex;gap:10px;align-items:center"><span class="mut" style="font-size:13px">Schritt 1 von 2 · Quelle wählen</span><button class="btn sm" data-act="manuell">Ohne Dokument von Hand erfassen</button></span><button class="btn pri" data-act="text-ok">Text auslesen</button></footer></div>';
+      '</div><footer><span class="mod-actions source-actions"><span class="mut" style="font-size:13px">Schritt 1 von 2 · Quelle wählen</span><button class="btn sm" data-act="manuell">Ohne Dokument von Hand erfassen</button></span><button class="btn pri" data-act="text-ok">Text auslesen</button></footer></div>';
   }
   const F = M.F, ok = FELDER.every(f => M.ok[f[0]]);
   const fehlt = ['lieferant', 'preis', 'fristTage', 'ende'].filter(k => M.w[k] == null || M.w[k] === '');
-  return '<div class="mod"><header><h2>Erfasste Felder prüfen und bestätigen</h2><button class="x" data-act="modal-x">×</button></header><div class="body"><div class="split">' +
-    (M.manuell ? '<div><p class="mut" style="font-size:13px;margin-bottom:6px">Erfassung ohne Dokument</p><div class="doc"><pre id="dok" style="font-family:inherit">Tragen Sie rechts die Sollwerte aus dem Vertrag ein.\n\nPflichtfelder: Lieferant, Preis pro Jahr, Kündigungsfrist und Vertragsende.\n\nDer Servicegrad ist freiwillig. Ohne Servicegrad prüft SmartFolder Fristen und Rechnungen, aber keine Leistung.</pre></div></div>' : '<div><p class="mut" style="font-size:13px;margin-bottom:6px">' + esc(M.datei) + ' · gefundene Stellen sind markiert</p><div class="doc"><pre id="dok">' + dokHtml(M.text, F, M.akt) + '</pre></div></div>') +
+  return '<div class="mod"><header><h2>Erfasste Felder prüfen und bestätigen</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body"><div class="split">' +
+    (M.manuell ? '<div><p class="mut" style="font-size:13px;margin-bottom:6px">Erfassung ohne Dokument</p><div class="doc"><pre id="dok" style="font-family:inherit">Tragen Sie die Sollwerte aus dem Vertrag ein.\n\nPflichtfelder: Lieferant, Preis pro Jahr, Kündigungsfrist und Vertragsende.\n\nDer Servicegrad ist freiwillig. Ohne Servicegrad prüft SmartFolder Fristen und Rechnungen, aber keine Leistung.</pre></div></div>' : '<div><p class="mut" style="font-size:13px;margin-bottom:6px">' + esc(M.datei) + ' · gefundene Stellen sind markiert</p><div class="doc"><pre id="dok">' + dokHtml(M.text, F, M.akt) + '</pre></div></div>') +
     '<div><p class="mut" style="font-size:13px;margin-bottom:6px">' + (M.manuell ? 'Jedes Feld wird mit dem Haken bestätigt. So ist nachvollziehbar, wer welche Angabe erfasst hat.' : 'Sicherheitswert je Feld. Unsichere Felder sind hervorgehoben und werden nie ungeprüft übernommen.') + '</p>' +
     FELDER.map(f => { const k = f[0], x = M.manuell ? { konf: null, hinweis: '' } : F[k], nied = !M.manuell && x.konf < 0.85; return '<div class="feld' + (nied && !M.ok[k] ? ' nied' : '') + '"><label for="u-' + k + '">' + f[1] + '</label>' + feldInput(k, f[2], M.w[k], 'id="u-' + k + '" data-feld="' + k + '"') + konfBadge(x.konf) + '<input type="checkbox" data-ok="' + k + '"' + (M.ok[k] ? ' checked' : '') + ' title="Feld bestätigen">' + (x.hinweis && nied ? '<div class="hin">' + esc(x.hinweis) + '</div>' : '') + '</div>'; }).join('') +
     (M.manuell ? '' : '<p class="note"><b>Prototyp:</b> Die Felder werden hier mit festen Erkennungsregeln aus dem Text gelesen. Im Produkt übernimmt dies ein KI- und Texterkennungsdienst, die Bestätigung durch eine Person bleibt.</p>') + '</div></div></div>' +
-    '<footer><button class="btn" data-act="up-back">← Andere Quelle</button><span style="display:flex;gap:8px;align-items:center"><span class="mut" style="font-size:13px">' + (fehlt.length ? 'Pflichtfelder fehlen' : ok ? 'Alle Felder bestätigt' : FELDER.filter(f => !M.ok[f[0]]).length + ' Felder noch nicht bestätigt') + '</span><button class="btn" data-act="up-alle">Alle bestätigen</button><button class="btn pri" data-act="up-ok"' + (ok && !fehlt.length ? '' : ' disabled') + '>Vertrag übernehmen</button></span></footer></div>';
+    '<footer><button class="btn" data-act="up-back">← Andere Quelle</button><span class="mod-actions"><span class="mut" style="font-size:13px">' + (fehlt.length ? 'Pflichtfelder fehlen' : ok ? 'Alle Felder bestätigt' : FELDER.filter(f => !M.ok[f[0]]).length + ' Felder noch nicht bestätigt') + '</span><button class="btn" data-act="up-alle">Alle bestätigen</button><button class="btn pri" data-act="up-ok"' + (ok && !fehlt.length ? '' : ' disabled') + '>Vertrag übernehmen</button></span></footer></div>';
 }
 function mEntscheid(M) {
   const c = vertrag(M.id), b = bewerte(c, W().regeln, A.h), akt = c.entscheid ? c.entscheid.aktion : (b.aktion === 'offen' ? 'pruefen' : b.aktion);
   const txt = { weiter: 'Vertrag läuft unverändert weiter', pruefen: 'Abweichung mit dem Lieferanten klären', neu: 'Preis und Leistung vor Ablauf der Frist neu aushandeln', kuendigen: 'fristgerecht kündigen und neu ausschreiben' };
-  return '<div class="mod s"><header><h2>Entscheid festhalten</h2><button class="x" data-act="modal-x">×</button></header><div class="body"><p style="margin-bottom:10px"><b>' + esc(c.titel) + '</b><br><span class="mut">' + esc(c.lieferant) + (b.F.tage != null && b.F.tage >= 0 ? ' · Kündigung noch ' + b.F.tage + ' Tage möglich' : '') + '</span></p>' +
+  return '<div class="mod s"><header><h2>Entscheid festhalten</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body"><p style="margin-bottom:10px"><b>' + esc(c.titel) + '</b><br><span class="mut">' + esc(c.lieferant) + (b.F.tage != null && b.F.tage >= 0 ? ' · Kündigung noch ' + b.F.tage + ' Tage möglich' : '') + '</span></p>' +
     '<div class="radio">' + ['weiter', 'pruefen', 'neu', 'kuendigen'].map(a => '<label><input type="radio" name="ent" value="' + a + '"' + (a === akt ? ' checked' : '') + '><b>' + AKTIONEN[a].l + '</b>' + (a === b.aktion ? ' <span class="pill blau" style="font-size:11px;padding:1px 7px">empfohlen</span>' : '') + '<small>' + txt[a] + '</small></label>').join('') + '</div>' +
     '<label class="mut" style="font-size:13px">Notiz (optional)<textarea class="inp" id="ent-notiz" style="width:100%;height:70px;margin-top:3px" placeholder="z. B. Gespräch mit Lieferant am ...">' + esc(c.entscheid ? c.entscheid.notiz || '' : '') + '</textarea></label></div>' +
     '<footer><span class="mut" style="font-size:13px">' + esc(W().nutzer.kurz) + ', ' + esc(W().nutzer.rolle) + '</span><button class="btn pri" data-act="entscheid-ok" data-id="' + c.id + '">Entscheid speichern</button></footer></div>';
@@ -1443,7 +1646,7 @@ function dossierText(c) {
   Z.push('', 'SmartFolder liefert Entscheidungsgrundlagen und ersetzt keine Rechtsberatung.');
   return Z.join('\n');
 }
-function mDossier(M) { const c = vertrag(M.id); return '<div class="mod" style="width:min(760px,100%)"><header><h2>Verhandlungsdossier</h2><button class="x" data-act="modal-x">×</button></header><div class="body"><textarea class="copyarea" id="dossier" readonly>' + esc(dossierText(c)) + '</textarea></div><footer><span class="mut" style="font-size:13px">Alle Angaben stammen aus Vertrag, Leistungsrapporten und Rechnungen.</span><button class="btn pri" data-act="copy">Text kopieren</button></footer></div>'; }
+function mDossier(M) { const c = vertrag(M.id); return '<div class="mod" style="width:min(760px,100%)"><header><h2>Verhandlungsdossier</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body"><textarea class="copyarea" id="dossier" readonly>' + esc(dossierText(c)) + '</textarea></div><footer><span class="mut" style="font-size:13px">Alle Angaben stammen aus Vertrag, Leistungsrapporten und Rechnungen.</span><button class="btn pri" data-act="copy">Text kopieren</button></footer></div>'; }
 function importBeispiel(c, art) {
   if (art === 'leistung') { const Q = letzteQuartale(A.h); return MUSTER_LEISTUNG.map((x, i) => Q[i] + ';' + x.geplant + ';' + x.erbracht + ';' + x.rekl).join('\n'); }
   const m = RHYTHMUS[c.rhythmus] || 12, soll = c.preis * m / 12, n = Math.round(12 / m), M = letzteMonate(A.h, 12), Q = letzteQuartale(A.h);
@@ -1452,15 +1655,15 @@ function importBeispiel(c, art) {
 }
 function mImport(M) {
   const c = vertrag(M.id), L = M.art === 'leistung';
-  return '<div class="mod s" style="width:min(640px,100%)"><header><h2>' + (L ? 'Leistungsrapport importieren' : 'Rechnungen importieren') + '</h2><button class="x" data-act="modal-x">×</button></header><div class="body"><p style="margin-bottom:8px"><b>' + esc(c.titel) + '</b> · ' + esc(c.lieferant) + '</p>' +
+  return '<div class="mod s" style="width:min(640px,100%)"><header><h2>' + (L ? 'Leistungsrapport importieren' : 'Rechnungen importieren') + '</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body"><p style="margin-bottom:8px"><b>' + esc(c.titel) + '</b> · ' + esc(c.lieferant) + '</p>' +
     '<p class="mut" style="font-size:13.5px;margin-bottom:6px">Eine Zeile je ' + (L ? 'Quartal: <b>Periode; geplante Einsätze; erbrachte Einsätze; Reklamationen</b>' : 'Rechnung: <b>Periode; Datum; Betrag</b>. Der Umfang folgt der Rechnungsstellung im Vertrag (' + esc(c.rhythmus) + ').') + '</p>' +
     '<textarea class="copyarea" id="imp" style="min-height:190px" placeholder="' + (L ? 'Q1 2026;65;62;1' : 'Jan 2026;28.01.2026;6687.50') + '">' + esc(M.text || '') + '</textarea>' + (M.fehler ? '<p class="note" style="background:#fff8f0;color:var(--warn)">' + esc(M.fehler) + '</p>' : '') +
     '</div><footer><button class="btn" data-act="import-bsp">Beispieldaten einfügen</button><button class="btn pri" data-act="import-ok">Importieren</button></footer></div>';
 }
 function mEdit(M) {
   const c = vertrag(M.id);
-  return '<div class="mod s" style="width:min(600px,100%)"><header><h2>Vertragsdaten bearbeiten</h2><button class="x" data-act="modal-x">×</button></header><div class="body">' +
-    FELDER.map(f => '<div class="feld" style="grid-template-columns:190px 1fr"><label for="e-' + f[0] + '">' + f[1] + '</label>' + feldInput(f[0], f[2], c[f[0]], 'id="e-' + f[0] + '"') + '</div>').join('') +
+  return '<div class="mod s" style="width:min(600px,100%)"><header><h2>Vertragsdaten bearbeiten</h2><button class="x" data-act="modal-x" aria-label="Schliessen">×</button></header><div class="body">' +
+    FELDER.map(f => '<div class="feld edit-field"><label for="e-' + f[0] + '">' + f[1] + '</label>' + feldInput(f[0], f[2], c[f[0]], 'id="e-' + f[0] + '"') + '</div>').join('') +
     '</div><footer><button class="btn" data-act="vertrag-del" data-id="' + c.id + '" style="color:#a13030">Vertrag löschen</button><button class="btn pri" data-act="edit-ok" data-id="' + c.id + '">Speichern</button></footer></div>';
 }
 function modalHtml() {
@@ -1470,11 +1673,26 @@ function modalHtml() {
 }
 
 /* ---------- Zeichnen und Navigation ---------- */
+let gezeichneterDialog = null;
 function zeichne() {
+  const app = document.getElementById('app');
+  const menueScroll = A.menueOffen ? app.querySelector('.side-panel')?.scrollTop : 0;
+  const dialog = A.modal && A.modal === gezeichneterDialog && mobileAnsicht.matches ? app.querySelector('.ovl .body') : null;
+  const dialogScroll = dialog?.scrollTop;
+  const dokumentScroll = dialog?.querySelector('.doc')?.scrollTop;
+  const bestaetigung = dialog?.contains(document.activeElement) ? document.activeElement.dataset.ok : null;
   A.titel = null;
   const K = kennzahlen(W(), A.h);
   const sicht = { uebersicht: vUebersicht, vertraege: vVertraege, vertrag: vVertrag, fristen: vFristen, lieferanten: vLieferanten, lieferant: vLieferant, rechnungen: vRechnungen, berichte: vBerichte, einstellungen: vEinstellungen, entscheidungen: sf4Decisions, copilot: sf4Copilot, vergleich: sf4Compare, tour: sf4Tour, liegenschaften: sf4Properties }[A.route](K);
-  document.getElementById('app').innerHTML = rahmen(sicht, K) + modalHtml();
+  app.innerHTML = rahmen(sicht, K) + modalHtml();
+  gezeichneterDialog = A.modal;
+  if (menueScroll) app.querySelector('.side-panel').scrollTop = menueScroll;
+  if (dialog) {
+    const neuerInhalt = app.querySelector('.ovl .body');
+    neuerInhalt.scrollTop = dialogScroll;
+    if (dokumentScroll) neuerInhalt.querySelector('.doc').scrollTop = dokumentScroll;
+    if (bestaetigung) neuerInhalt.querySelector('[data-ok="' + bestaetigung + '"]')?.focus({ preventScroll: true });
+  }
   document.title = 'SmartFolder · ' + (A.titel ? A.titel.replace(/&[^;]+;/g, ' ') : TITEL[A.route]);
 }
 function route() {
@@ -1485,6 +1703,7 @@ function route() {
   else if (h.startsWith('lieferant-')) { A.route = 'lieferant'; A.arg = h.slice(10); }
   else if (TITEL[h] && h !== 'vertrag' && h !== 'lieferant') { A.route = h; A.arg = null; }
   else { A.route = 'uebersicht'; A.arg = null; }
+  A.menueOffen = false;
   A.wsOffen = false;
   zeichne(); window.scrollTo(0, 0);
 }
@@ -1520,11 +1739,27 @@ function starteErfassung(text, datei) {
   zeichne();
 }
 
+function mobilMenue(offen, fokus = false) {
+  A.menueOffen = offen;
+  const knopf = document.querySelector('.mobile-menu');
+  knopf.setAttribute('aria-expanded', offen);
+  if (fokus) knopf.focus({ preventScroll: true });
+}
+function sortiereVertraege(spalte, fokus = '') {
+  A.f.dir = A.f.sort === spalte ? -A.f.dir : 1;
+  A.f.sort = spalte;
+  A.f.seite = 1;
+  document.getElementById('liste').innerHTML = listeHtml();
+  if (fokus) document.getElementById(fokus)?.focus({ preventScroll: true });
+}
 document.addEventListener('click', ev => {
   const t = ev.target;
+  if (t.closest('.mobile-menu')) { mobilMenue(!A.menueOffen); return; }
+  const menueLink = t.closest('.side a');
+  if (A.menueOffen && (!t.closest('.side') || menueLink)) mobilMenue(false, menueLink?.hash === location.hash);
   if (t.dataset && t.dataset.ovl) { A.modal = null; zeichne(); return; }
   const th = t.closest('th[data-sort]');
-  if (th && document.getElementById('liste')) { const k = th.dataset.sort; if (A.f.sort === k) A.f.dir = -A.f.dir; else { A.f.sort = k; A.f.dir = 1; } A.f.seite = 1; document.getElementById('liste').innerHTML = listeHtml(); return; }
+  if (th && document.getElementById('liste')) { sortiereVertraege(th.dataset.sort); return; }
   const ak = t.closest('[data-act]');
   if (ak) { ev.preventDefault(); aktion(ak.dataset.act, ak); return; }
   const go = t.closest('[data-go]');
@@ -1535,7 +1770,11 @@ function aktion(a, el) {
   const d = el.dataset, w = W(), M = A.modal;
   const wert = id => { const e = document.getElementById(id); return e ? e.value : ''; };
   switch (a) {
-    case 'ws-toggle': A.wsOffen = !A.wsOffen; zeichne(); break;
+    case 'ws-toggle':
+      A.wsOffen = !A.wsOffen;
+      zeichne();
+      if (A.menueOffen && mobileAnsicht.matches) document.querySelector('.wsbtn').focus({ preventScroll: true });
+      break;
     case 'ws-demo': case 'ws-leer': A.ws = a.slice(3); A.pfad = null; A.wsOffen = false; A.f = { q: '', art: '', aktion: '', lieferant: '', seite: 1, sort: 'frist', dir: 1 }; sichern(); gehe('uebersicht'); toast(A.ws === 'demo' ? 'Beispielportfolio geladen' : 'Leerer Arbeitsbereich geöffnet'); break;
     case 'ws-reset': A.B.leer = baueLeer(); A.wsOffen = false; sichern(); if (A.ws === 'leer') gehe('uebersicht'); else zeichne(); toast('Neuer Arbeitsbereich ist wieder leer'); break;
     case 'pfad-on': A.wsOffen = false; pfadGehe(0); break;
@@ -1580,7 +1819,17 @@ function aktion(a, el) {
       protokoll('Vertragsdaten von ' + c.titel + ' geändert'); A.modal = null; sichern(); zeichne(); toast('Gespeichert'); break; }
     case 'vertrag-del': { const i = w.vertraege.findIndex(c => c.id === d.id); if (i >= 0) { protokoll('Vertrag ' + w.vertraege[i].titel + ' gelöscht'); w.vertraege.splice(i, 1); } A.modal = null; sichern(); gehe('vertraege'); toast('Vertrag gelöscht'); break; }
     case 'fenster': A.fenster = +d.n; zeichne(); break;
-    case 'seite': A.f.seite = Math.max(1, +d.n); document.getElementById('liste').innerHTML = listeHtml(); break;
+    case 'seite': {
+      A.f.seite = Math.max(1, +d.n);
+      const liste = document.getElementById('liste');
+      liste.innerHTML = listeHtml();
+      if (mobileAnsicht.matches) {
+        liste.scrollIntoView({ block: 'start' });
+        liste.querySelector('.contract-link')?.focus({ preventScroll: true });
+      }
+      break;
+    }
+    case 'sort-richtung': sortiereVertraege(A.f.sort, el.id); break;
     case 'filter-aktion': A.f = { q: '', art: '', aktion: d.a, lieferant: '', seite: 1, sort: 'frist', dir: 1 }; gehe('vertraege'); break;
     case 'filter-x': A.f = { q: '', art: '', aktion: '', lieferant: '', seite: 1, sort: 'frist', dir: 1 }; zeichne(); break;
     case 'regeln-std': w.regeln = Object.assign({}, STANDARD_REGELN); sichern(); zeichne(); toast('Standardregeln wiederhergestellt'); break;
@@ -1615,7 +1864,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target, M = A.modal;
-  if (t.id === 'f-art' || t.id === 'f-aktion' || t.id === 'f-lieferant') { A.f[t.id.slice(2)] = t.value; A.f.seite = 1; zeichne(); }
+  if (t.id === 'f-sort') sortiereVertraege(t.value, t.id);
+  else if (t.id === 'f-art' || t.id === 'f-aktion' || t.id === 'f-lieferant') { A.f[t.id.slice(2)] = t.value; A.f.seite = 1; zeichne(); }
   else if (t.id === 'datei' && t.files && t.files[0]) leseDatei(t.files[0]);
   else if (t.dataset.ok && M) { M.ok[t.dataset.ok] = t.checked; zeichne(); }
   else if (t.dataset.feld && M && M.typ === 'upload') { M.w[t.dataset.feld] = feldWert(t); M.ok[t.dataset.feld] = !(t.dataset.feld === 'ende' && !M.w.ende); zeichne(); }
@@ -1629,7 +1879,11 @@ document.addEventListener('focusin', ev => {
     M.akt = t.dataset.feld;
     const dok = document.getElementById('dok'); if (!dok) return;
     dok.querySelectorAll('mark').forEach(m => m.classList.toggle('akt', m.dataset.k === M.akt));
-    const m = dok.querySelector('mark.akt'); if (m && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' });
+    const m = dok.querySelector('mark.akt');
+    if (m && mobileAnsicht.matches) {
+      const vorschau = dok.parentElement;
+      vorschau.scrollTop += m.getBoundingClientRect().top - vorschau.getBoundingClientRect().top - 12;
+    } else if (m && m.scrollIntoView) m.scrollIntoView({ block: 'nearest' });
   }
 });
 document.addEventListener('dragover', ev => { const d = document.getElementById('drop'); if (d) { ev.preventDefault(); d.classList.add('over'); } });
@@ -1637,7 +1891,15 @@ document.addEventListener('dragleave', () => { const d = document.getElementById
 document.addEventListener('drop', ev => { const d = document.getElementById('drop'); if (d) { ev.preventDefault(); d.classList.remove('over'); const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]; if (f) leseDatei(f); } });
 document.addEventListener('keydown', ev => {
   const inFeld = /INPUT|TEXTAREA|SELECT/.test((ev.target.tagName || ''));
-  if (ev.key === 'Escape') { if (A.modal) { A.modal = null; zeichne(); } else if (A.wsOffen) { A.wsOffen = false; zeichne(); } return; }
+  if (ev.key === 'Escape') {
+    if (A.modal) { A.modal = null; zeichne(); }
+    else if (A.wsOffen) {
+      A.wsOffen = false;
+      zeichne();
+      if (A.menueOffen && mobileAnsicht.matches) document.querySelector('.wsbtn').focus({ preventScroll: true });
+    } else if (A.menueOffen) mobilMenue(false, true);
+    return;
+  }
   if (inFeld || A.modal && ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
   if ((ev.key === 'p' || ev.key === 'P') && A.ws === 'demo') { if (A.pfad == null) pfadGehe(0); else { A.pfad = null; zeichne(); } }
   else if (A.pfad != null && ev.key === 'ArrowRight') pfadGehe(A.pfad + 1);
@@ -1680,7 +1942,27 @@ function renderSearch3(){let q=$('v3-query').value;V3.query=q;let {out,label}=se
 function filt3(c,b){let f=V3.filter;return (!f.obj||c.objekt===f.obj)&&(!f.sup||c.lieferant===f.sup)&&(!f.art||c.art===f.art)&&(!f.status||(f.status==='active'?active3(c):!active3(c)))&&(!f.days||(b.F.tage!=null&&b.F.tage>=0&&b.F.tage<=+f.days));}
 function dash3(){let L=alle().filter(x=>filt3(x.c,x.b)), ac=L.filter(x=>active3(x.c)), R=W().regeln;let k=[['Aktive Verträge',ac.length,'active'],['Jährliches Volumen','CHF '+chf(ac.reduce((s,x)=>s+x.c.preis,0)),'active'],['Fristen im Blick',L.filter(x=>x.b.F.tage>=0&&x.b.F.tage!=null&&x.b.F.tage<=R.fristFenster).length,'due'],['Verpasste Fristen',L.filter(x=>x.b.F.tage<0&&!x.c.entscheid).length,'miss'],['Potenziell vermeidbare Mehrkosten p.a.','CHF '+chf(L.reduce((s,x)=>s+Math.max(0,x.b.K.proJahr||0),0)),'extra'],['Rechnungen mit Abweichung',L.reduce((s,x)=>s+x.b.K.zeilen.filter(r=>Math.abs(r.abw)>.005).length,0),'inv'],['Kritische Lieferanten',new Set(L.filter(x=>['neu','kuendigen'].includes(x.b.aktion)).map(x=>x.c.lieferant)).size,'crit'],['Ohne gespeichertes Original',L.filter(x=>!docsFor(x.c).length).length,'missing'],['Offene Entscheide',L.filter(x=>!x.c.entscheid&&['neu','kuendigen','pruefen'].includes(x.b.aktion)).length,'open']];const sel=(key,label,vals)=>`<label>${label}<select class="sel" data-v3-filter="${key}"><option value="">Alle</option>${vals.map(([v,l])=>`<option value="${E(v)}" ${V3.filter[key]===v?'selected':''}>${E(l)}</option>`).join('')}</select></label>`;const vals=k=>[...new Set(W().vertraege.map(c=>c[k]).filter(Boolean))].sort().map(v=>[v,v]);return `<section class="card pad"><h2>Managementübersicht <span class="mut" style="font-size:13px">V3</span></h2><div class="v3-tools v3-filters">${sel('obj','Liegenschaft',vals('objekt'))}${sel('sup','Lieferant',vals('lieferant'))}${sel('art','Vertragsart',vals('art'))}${sel('status','Status',[['active','Aktiv / angenommen verlängert'],['ended','Beendet']])}${sel('days','Fristzeitraum',[['30','30 Tage'],['60','60 Tage'],['90','90 Tage'],['180','180 Tage']])}<button class="btn" data-act="v3-clear">Filter löschen</button></div><div class="v3-kpis">${k.map(([l,v,key])=>`<button class="kpi" data-act="v3-kpi" data-key="${key}"><small>${l}</small><strong>${v}</strong></button>`).join('')}</div><p class="mut">Rechnungs- und Leistungskennzahlen: datierbare Belege der letzten 12 Monate, Demo-Schätzwerte separat synthetisch. Mehrkosten sind hochgerechnet, keine garantierte Einsparung.</p></section>`;}
 function kpiMatch3(x,key){let {c,b}=x;switch(key){case 'active':return active3(c);case 'due':return b.F.tage!=null&&b.F.tage>=0&&b.F.tage<=W().regeln.fristFenster;case 'miss':return b.F.tage<0&&!c.entscheid;case 'extra':return b.K.proJahr>0;case 'inv':return b.K.zeilen.some(r=>Math.abs(r.abw)>.005);case 'crit':return ['neu','kuendigen'].includes(b.aktion);case 'missing':return !docsFor(c).length;case 'open':return !c.entscheid&&['neu','kuendigen','pruefen'].includes(b.aktion);default:return true;}}
-function calendar3(){let d=V3.month,y=d.getFullYear(),m=d.getMonth(),first=(d.getDay()+6)%7,n=new Date(y,m+1,0).getDate(),events=W().vertraege.map(c=>({c,f:next3(c)})).filter(x=>x.f&&active3(x.c));let days=Array.from({length:Math.ceil((first+n)/7)*7},(_,i)=>{let day=i-first+1;if(day<1||day>n)return '<div class="v3-day empty"></div>';let dt=iso(new Date(y,m,day)),list=events.filter(x=>iso(x.f.due)===dt);return `<div class="v3-day"><b>${day}</b>${list.slice(0,3).map(x=>`<button data-go="vertrag-${E(x.c.id)}" title="${E(x.c.titel)}">${E(x.c.titel)}${x.f.projected?' *':''}</button>`).join('')}${list.length>3?`<small>+${list.length-3} weitere</small>`:''}</div>`;});let alerts=events.filter(x=>{let t=tageZwischen(A.h,x.f.due);return t>=0&&t<=(x.c.reminder||60)&&!x.c.entscheid;}).sort((a,b)=>a.f.due-b.f.due);return `<div class="card pad"><div class="v3-tools"><h2>Fristenkalender · ${MONATE[m]} ${y}</h2><button class="btn" data-act="v3-month" data-n="-1">←</button><button class="btn" data-act="v3-month" data-n="1">→</button><button class="btn" data-act="v3-ics">Kalender exportieren (.ics)</button></div><div class="v3-cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<b>${x}</b>`).join('')}${days.join('')}</div><p class="mut">* Berechnete Verlängerung, vertraglich prüfen. Erinnerungen erscheinen nur beim Öffnen; Kalender-Alarm nach Import abhängig vom Kalenderprogramm.</p><h3>${alerts.length} offene Erinnerungen</h3>${alerts.slice(0,10).map(x=>`<button class="btn sm" data-go="vertrag-${E(x.c.id)}">${datum(x.f.due)} · ${E(x.c.titel)}</button>`).join(' ')}</div>`;}
+function calendar3() {
+  const d = V3.month, y = d.getFullYear(), m = d.getMonth();
+  const first = (d.getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+  const events = W().vertraege.map(c => ({ c, f: next3(c) })).filter(x => x.f && active3(x.c));
+  const monthEvents = events.filter(x => x.f.due.getMonth() === m && x.f.due.getFullYear() === y);
+  const days = Array.from({ length: Math.ceil((first + n) / 7) * 7 }, (_, i) => {
+    const day = i - first + 1;
+    if (day < 1 || day > n) return '<div class="v3-day empty"></div>';
+    const list = monthEvents.filter(x => x.f.due.getDate() === day);
+    const buttons = list.slice(0, 3).map(x => `<button data-go="vertrag-${E(x.c.id)}" title="${E(x.c.titel)}">${E(x.c.titel)}${x.f.projected ? ' *' : ''}</button>`).join('');
+    return `<div class="v3-day${list.length ? ' with-events' : ''}"><b>${day}</b>${buttons}${list.length > 3 ? `<small>+${list.length - 3} weitere</small>` : ''}</div>`;
+  });
+  const alerts = events.filter(x => {
+    const t = tageZwischen(A.h, x.f.due);
+    return t >= 0 && t <= (x.c.reminder || 60) && !x.c.entscheid;
+  }).sort((a, b) => a.f.due - b.f.due);
+  return `<div class="card pad"><div class="v3-tools v3-calendar-tools"><h2>Fristenkalender · ${MONATE[m]} ${y}</h2><div class="v3-month-nav"><button class="btn" data-act="v3-month" data-n="-1" aria-label="Vorheriger Monat">←</button><button class="btn" data-act="v3-month" data-n="1" aria-label="Nächster Monat">→</button></div><button class="btn" data-act="v3-ics">Kalender exportieren (.ics)</button></div>
+    <div class="v3-cal">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(x => `<b>${x}</b>`).join('')}${days.join('')}${monthEvents.length ? '' : '<p class="v3-month-empty">Keine Fristen in diesem Monat.</p>'}</div>
+    <p class="mut">* Berechnete Verlängerung, vertraglich prüfen. Erinnerungen erscheinen nur beim Öffnen; Kalender-Alarm nach Import abhängig vom Kalenderprogramm.</p>
+    <h3>${alerts.length} offene Erinnerungen</h3><div class="v3-reminders">${alerts.slice(0, 10).map(x => `<button class="btn sm" data-go="vertrag-${E(x.c.id)}">${datum(x.f.due)} · ${E(x.c.titel)}</button>`).join(' ')}</div></div>`;
+}
 function ics3(){const escI=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,x=>'\\'+x);let dt=d=>iso(d).replace(/-/g,''), rows=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SmartFolder//V3//DE','CALSCALE:GREGORIAN'];for(let c of W().vertraege){let f=next3(c);if(!f||!active3(c)||f.due<A.h)continue;rows.push('BEGIN:VEVENT','UID:'+c.id+'-'+dt(f.due)+'@smartfolder.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART;VALUE=DATE:'+dt(f.due),'SUMMARY:'+escI('Kündigungsfrist: '+c.titel),'DESCRIPTION:'+escI(c.lieferant+(f.projected?' – Verlängerung angenommen, prüfen':'')),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Kündigungsfrist prüfen','TRIGGER:-P'+(c.reminder||60)+'D','END:VALARM','END:VEVENT');}rows.push('END:VCALENDAR');download3('SmartFolder_Fristen.ics',rows.join('\r\n')+'\r\n','text/calendar;charset=utf-8');}
 function invoicePanel3(){let rows=alle().flatMap(({c,b})=>b.K.zeilen.map(r=>({c,r}))),plus=rows.filter(x=>x.r.abw>.005),minus=rows.filter(x=>x.r.abw<-.005),ok=rows.length-plus.length-minus.length;let months=new Map();for(let {r} of rows){if(!r.datum)continue;let k=r.datum.slice(0,7),v=months.get(k)||[0,0];v[0]+=r.soll;v[1]+=r.betrag;months.set(k,v);}let max=Math.max(1,...[...months.values()].flat());return `<div class="card pad"><h2>Rechnungsanalyse · letzte 12 Monate</h2><div class="v3-tools"><span>Mehrkosten: ${plus.length} · CHF ${chf(plus.reduce((s,x)=>s+x.r.abw,0),2)}</span><span>Minderkosten: ${minus.length} · CHF ${chf(-minus.reduce((s,x)=>s+x.r.abw,0),2)}</span><span>Exakt: ${ok}</span></div><div class="v3-trend">${[...months].sort().map(([m,v])=>`<div><span>${m}</span><div><i style="width:${v[0]/max*100}%"></i><i style="width:${v[1]/max*100}%;background:#00a9bf"></i></div><small>CHF ${chf(v[1])} Ist / ${chf(v[0])} Soll</small></div>`).join('')}</div><p class="mut">Dunkelblau Soll · Türkis Ist. Demo-Rechnungen ohne Originalbeleg sind synthetisch.</p></div>`;}
 function supplier3(){let names=lieferantenListe(W(),A.h);return `<div class="card pad"><h2>Lieferantenvergleich</h2><div class="v3-tools"><select id="v3-s1" class="sel">${names.map(l=>`<option>${E(l.name)}</option>`).join('')}</select><select id="v3-s2" class="sel">${names.map((l,i)=>`<option ${i===1?'selected':''}>${E(l.name)}</option>`).join('')}</select><button class="btn" data-act="v3-compare">Vergleichen</button></div><div id="v3-compare"></div></div>`;}
@@ -1721,7 +2003,14 @@ function sf4Cockpit(){const L=sf4Rows().filter(x=>filt3(x.c,x.b)),s=sf4Savings(L
 function sf4SavingsPanel(){const s=sf4Savings(sf4Rows().filter(x=>filt3(x.c,x.b)));return `<section class="card pad" id="sf4-savings"><div class="sf4-sectionhead"><div><span class="sf4-eyebrow ink">SAVINGS RADAR</span><h2>Vom Mehrkostenhinweis zur Einsparung</h2><p class="mut">Nur positive Netto-Abweichungen pro Vertrag. Bestätigte Einsparungen werden separat manuell erfasst.</p></div></div><div class="sf4-metrics"><div><small>Netto-Mehrkosten · letzte 12 Monate</small><b>${sf4Money(s.actual)}</b></div><div><small>In Bearbeitung</small><b>${s.working} / ${s.extra.length}</b></div><div><small>Manuell bestätigte Einsparung p.a.</small><b>${sf4Money(s.confirmed)}</b></div></div><div class="tblwrap"><table class="tbl dicht"><thead><tr><th>Vertrag</th><th>Mehrkosten p.a.</th><th>Bearbeitungsstatus</th><th></th></tr></thead><tbody>${s.extra.slice(0,10).map(({c,b})=>`<tr><td>${E(c.titel)}<small>${E(c.lieferant)}</small></td><td><div class="sf4-mini"><i style="width:${Math.min(100,b.K.proJahr/(s.extra[0]?.b.K.proJahr||1)*100)}%"></i></div><b>${sf4Money(b.K.proJahr)}</b></td><td>${E(({open:'Offen',working:'In Bearbeitung',done:'Abgeschlossen'})[c.sf4Saving?.status]||'Offen')}</td><td><button class="btn sm" data-act="sf4-saving" data-id="${E(c.id)}">Bearbeiten</button> ${sf4Link(c,'Details')}</td></tr>`).join('')||'<tr><td colspan="4">Keine positiven Netto-Mehrkosten im gewählten Portfolio.</td></tr>'}</tbody></table></div>${s.extra.length>10?'<button class="btn sm" data-act="sf4-filter" data-key="extra">Alle betroffenen Verträge</button>':''}<p class="mut">Manuell bestätigte Einsparungen sind keine automatisch verifizierten Rückerstattungen. Synthetische Demo-Belege sind keine realen Rechnungen.</p></section>`;}
 function sf4SavingDialog(c){let dlg=sf4Dialog('sf4-saving-dialog',`<header><h2>Einsparung verfolgen</h2><button class="btn" data-act="sf4-close" data-target="sf4-saving-dialog">Schliessen</button></header><p><b>${E(c.titel)}</b></p><label>Status<select id="sf4-save-status" class="sel">${[['open','Offen'],['working','In Bearbeitung'],['done','Abgeschlossen']].map(([v,l])=>`<option value="${v}" ${c.sf4Saving?.status===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Bestätigte jährliche Einsparung (CHF, manuell)<input class="inp" id="sf4-save-amount" type="number" min="0" step="0.01" value="${E(c.sf4Saving?.amount||0)}"></label><label>Begründung / Belegreferenz<textarea class="inp" id="sf4-save-note" rows="3">${E(c.sf4Saving?.note||'')}</textarea></label><button class="btn pri" data-act="sf4-save-saving" data-id="${E(c.id)}">Speichern</button>`);dlg.showModal();}
 function sf4Dialog(id,html){let dlg=$(id);if(!dlg){dlg=document.createElement('dialog');dlg.id=id;dlg.className='v3-dialog sf4-dialog';document.body.append(dlg);}dlg.innerHTML=html;return dlg;}
-function sf4Decisions(){let all=sf4Rows(),open=sf4DecisionRows(all),closed=all.filter(x=>x.c.entscheid).sort((a,b)=>String(b.c.entscheid.am).localeCompare(a.c.entscheid.am)),list=(V4.decision==='done'?closed:V4.decision==='critical'?open.filter(x=>['neu','kuendigen'].includes(x.b.aktion)):V4.decision==='deadline'?open.filter(x=>x.b.F.tage!=null&&x.b.F.tage<=W().regeln.fristFenster):open).filter(x=>!V4.q||norm(contractText3(x.c)).includes(norm(V4.q)));return `<div class="sf4-banner"><span class="sf4-eyebrow">DECISION CENTER</span><h2>Die Software schlägt vor. Der Mensch entscheidet.</h2><p>Priorisiert nach Frist, anschliessend nach Empfehlung. Keine Kündigung wird automatisch ausgelöst.</p></div><div class="card pad"><div class="v3-tools">${[['open','Offen',open.length],['deadline','Frist kritisch',open.filter(x=>x.b.F.tage!=null&&x.b.F.tage<=W().regeln.fristFenster).length],['critical','Kritische Leistung/Kosten',open.filter(x=>['neu','kuendigen'].includes(x.b.aktion)).length],['done','Entschieden',closed.length]].map(([k,l,n])=>`<button class="btn ${V4.decision===k?'pri':''}" data-act="sf4-decision-filter" data-key="${k}">${l} · ${n}</button>`).join('')}<input id="sf4-decision-q" class="inp" placeholder="Vertrag / Objekt / Lieferant" value="${E(V4.q)}"><button class="btn" data-act="sf4-decision-search">Filtern</button></div><p class="mut">${list.length} Fälle · ${E(W().nutzer.kurz)} (lokales Profil, keine Benutzerzuweisung)</p><div class="tblwrap"><table class="tbl dicht"><thead><tr><th>Vertrag</th><th>Frist</th><th>Empfehlung / Begründung</th><th>Entscheid</th></tr></thead><tbody>${list.slice(0,V4.decisionLimit||30).map(({c,b})=>`<tr><td><b>${E(c.titel)}</b><small>${E(c.lieferant)}</small>${sf4Link(c,'Details')}</td><td>${b.F.kuendBis?datum(b.F.kuendBis):'–'}<small>${tageText(b.F.tage)}</small></td><td>${pille(b.aktion)}<small>${E(b.gruende.join(' · ')||'Daten ergänzen')}</small></td><td>${c.entscheid?`<b>${E(AKTIONEN[c.entscheid.aktion]?.l||c.entscheid.aktion)}</b><small>${E(c.entscheid.von)} · ${datum(c.entscheid.am)}</small><small>${E(c.entscheid.notiz||'')}</small>`:''}<button class="btn sm ${c.entscheid?'':'pri'}" data-act="entscheid" data-id="${E(c.id)}">${c.entscheid?'Entscheid ändern':'Entscheid festhalten'}</button></td></tr>`).join('')||'<tr><td colspan="4">Keine Fälle für diesen Filter.</td></tr>'}</tbody></table></div>${list.length>(V4.decisionLimit||30)?'<button class="btn" data-act="sf4-more-decisions">Weitere 30 anzeigen</button>':''}</div>`;}
+function sf4Decisions(){let all=sf4Rows(),open=sf4DecisionRows(all),closed=all.filter(x=>x.c.entscheid).sort((a,b)=>String(b.c.entscheid.am).localeCompare(a.c.entscheid.am)),list=(V4.decision==='done'?closed:V4.decision==='critical'?open.filter(x=>['neu','kuendigen'].includes(x.b.aktion)):V4.decision==='deadline'?open.filter(x=>x.b.F.tage!=null&&x.b.F.tage<=W().regeln.fristFenster):open).filter(x=>!V4.q||norm(contractText3(x.c)).includes(norm(V4.q)));return `<div class="sf4-banner"><span class="sf4-eyebrow">DECISION CENTER</span><h2>Die Software schlägt vor. Der Mensch entscheidet.</h2><p>Priorisiert nach Frist, anschliessend nach Empfehlung. Keine Kündigung wird automatisch ausgelöst.</p></div><div class="card pad"><div class="v3-tools">${[['open','Offen',open.length],['deadline','Frist kritisch',open.filter(x=>x.b.F.tage!=null&&x.b.F.tage<=W().regeln.fristFenster).length],['critical','Kritische Leistung/Kosten',open.filter(x=>['neu','kuendigen'].includes(x.b.aktion)).length],['done','Entschieden',closed.length]].map(([k,l,n])=>`<button class="btn ${V4.decision===k?'pri':''}" data-act="sf4-decision-filter" data-key="${k}">${l} · ${n}</button>`).join('')}<input id="sf4-decision-q" class="inp" placeholder="Vertrag / Objekt / Lieferant" value="${E(V4.q)}"><button class="btn" data-act="sf4-decision-search">Filtern</button></div><p class="mut">${list.length} Fälle · ${E(W().nutzer.kurz)} (lokales Profil, keine Benutzerzuweisung)</p><div class="tblwrap"><table class="tbl dicht card-table" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Vertrag</th><th scope="col" role="columnheader">Frist</th><th scope="col" role="columnheader">Empfehlung / Begründung</th><th scope="col" role="columnheader">Entscheid</th></tr></thead>
+    <tbody role="rowgroup">${list.slice(0, V4.decisionLimit || 30).map(({ c, b }) => `<tr class="mobile-card-row" role="row">
+      <td class="mobile-cell-title" role="cell"><b>${E(c.titel)}</b><small>${E(c.lieferant)}</small>${sf4Link(c, 'Details')}</td>
+      ${kartenZelle('Frist', (b.F.kuendBis ? datum(b.F.kuendBis) : '–') + '<small>' + tageText(b.F.tage) + '</small>', 'mobile-cell-wide')}
+      ${kartenZelle('Empfehlung / Begründung', pille(b.aktion) + '<small>' + E(b.gruende.join(' · ') || 'Daten ergänzen') + '</small>', 'mobile-cell-wide')}
+      ${kartenZelle('Entscheid', `${c.entscheid ? `<b>${E(AKTIONEN[c.entscheid.aktion]?.l || c.entscheid.aktion)}</b><small>${E(c.entscheid.von)} · ${datum(c.entscheid.am)}</small><small>${E(c.entscheid.notiz || '')}</small>` : ''}<button class="btn sm ${c.entscheid ? '' : 'pri'}" data-act="entscheid" data-id="${E(c.id)}">${c.entscheid ? 'Entscheid ändern' : 'Entscheid festhalten'}</button>`, 'mobile-cell-wide')}
+      </tr>`).join('') || '<tr role="row"><td role="cell" colspan="4">Keine Fälle für diesen Filter.</td></tr>'}</tbody></table></div>${list.length>(V4.decisionLimit||30)?'<button class="btn" data-act="sf4-more-decisions">Weitere 30 anzeigen</button>':''}</div>`;}
 const SF4_QUESTIONS=['Wo besteht das grösste Einsparpotenzial?','Welche Verträge sollte ich neu verhandeln?','Kündigungsfristen in den nächsten 90 Tagen','Welche Lieferanten erfüllen ihre Leistungen nicht?','Welche Rechnungen entsprechen nicht dem Vertrag?','Verträge mit automatischer Verlängerung','Alle Verträge der Liegenschaft Seefeld'];
 function sf4Copilot(){return `<div class="sf4-banner"><span class="sf4-eyebrow">✦ SMARTFOLDER COPILOT</span><h2>Fragen statt suchen.</h2><p>Regelbasierter Assistent · keine externe KI · nur Daten des aktuellen Arbeitsbereichs.</p></div><div class="card pad"><div class="sf4-query"><input class="inp" id="sf4-ask" placeholder="Was möchten Sie über Ihr Portfolio wissen?" aria-label="Frage an Copilot"><button class="btn pri" data-act="sf4-ask">Fragen →</button></div><div class="v3-tools" style="margin-top:12px">${SF4_QUESTIONS.map(q=>`<button class="btn sm" data-act="sf4-example" data-q="${E(q)}">${E(q)}</button>`).join('')}</div></div><div class="card pad" id="sf4-answer" aria-live="polite"><h2>Ihre Antwort erscheint hier.</h2><p class="mut">Jede Antwort enthält nachvollziehbare Fundstellen oder Vertragsdaten.</p></div>`;}
 function sf4Ask(q){q=String(q||'').trim();if(!q)return toast('Bitte eine Frage eingeben');const out=$('sf4-answer');if(!out)return;let result=search3(q),seen=new Set(),hits=result.out.filter(x=>{let k=x.kind==='Dokumente'?x.target:x.kind+'|'+x.cid;if(seen.has(k))return false;seen.add(k);return true;}),cs=[...new Set(hits.map(x=>x.cid))];let summary=result.label?`${result.label}: ${cs.length} betroffene Verträge.`:`${cs.length} Verträge mit passenden Suchtreffern; freie Fragen werden als Stichwortsuche behandelt.`;if(!hits.length)summary='Keine passenden Daten. Die Frage kann anhand der vorhandenen Daten nicht beantwortet werden.';if(/einspar|mehrkosten/.test(norm(q))&&hits.length){let sum=cs.reduce((s,id)=>s+Math.max(0,bewerte(vertrag(id),W().regeln,A.h).K.proJahr||0),0);summary+=` Hochgerechnete positive Netto-Mehrkosten: ${sf4Money(sum)} pro Jahr. Keine garantierte Einsparung.`;}out.innerHTML=`<span class="sf4-eyebrow ink">AUSWERTUNG · ${datum(A.h)}</span><h2>${E(q)}</h2><p>${E(summary)}</p><div class="sf4-answerhits">${hits.slice(0,12).map(x=>`<div><span class="sf4-eyebrow ink">${E(x.kind)} · ${E(x.cid)}</span><b>${E(x.title)}</b><p>${E(x.body)}</p>${sf4Link(vertrag(x.cid),'Quelle öffnen')}${x.target.startsWith('doc:')?` <button class="btn sm" data-act="v3-preview" data-id="${E(x.target.slice(4))}">Dokument</button>`:''}</div>`).join('')}</div>${hits.length>12?'<button class="btn" data-act="sf4-all-hits">Alle Suchtreffer ansehen</button>':''}<p class="mut">Regelbasierte Auswertung; Vertragsklauseln und Empfehlungen vor einem Entscheid prüfen.</p>`;V4.lastQuestion=q;}
@@ -1752,7 +2041,7 @@ const sf4OldOverview=vUebersicht;vUebersicht=function(K){let legacy=oldOverview3
 const sf4OldContract=vVertrag;vVertrag=function(K){let html=sf4OldContract(K),c=vertrag(A.arg);return c?`<div class="sf4-shortcuts"><button class="btn pri" data-act="sf4-compare-open" data-id="${E(c.id)}">⇄ Smart Compare</button><button class="btn" data-act="sf4-saving" data-id="${E(c.id)}">Einsparung verfolgen</button></div>`+html:html;};
 const sf4OldSup=vLieferanten;vLieferanten=()=>sf4Ranking()+sf4OldSup();
 const sf4OldInvoice=vRechnungen;vRechnungen=()=>'<div class="sf4-shortcuts"><button class="btn pri" data-go="vergleich">⇄ Visuellen Vertrags- und Rechnungsabgleich öffnen</button></div>'+sf4OldInvoice();
-const sf4OldFrame=rahmen;rahmen=function(inhalt,K){let html=sf4OldFrame(inhalt,K);const nav=[['entscheidungen','Decision Center'],['copilot','Copilot'],['vergleich','Smart Compare'],['liegenschaften','Liegenschaften'],['tour','Live-Demo']].map(([r,l])=>`<a href="#${r}" ${A.route===r?'class="on"':''}>${l}</a>`).join('');html=html.replace('</nav>',nav+'</nav>').replace('V3 speichert Daten lokal','V4 speichert Daten lokal').replace('⌕ Suche & Assistent','⌕ Globale Suche');if(A.route==='tour')html=html.replace('<div class="top">','<div class="top" style="display:none">');if(V4.touring&&A.route!=='tour')html=html.replace('<div id="sicht">','<div class="sf4-tour-return"><button class="btn pri sm" data-go="tour">← Zur Live-Demo · Schritt '+(V4.tour+1)+'</button><button class="btn sm" data-act="sf4-tour-end">Tour beenden</button></div><div id="sicht">');return html;};
+const sf4OldFrame=rahmen;rahmen=function(inhalt,K){let html=sf4OldFrame(inhalt,K);const nav=[['entscheidungen','Decision Center'],['copilot','Copilot'],['vergleich','Smart Compare'],['liegenschaften','Liegenschaften'],['tour','Live-Demo']].map(([r,l])=>`<a href="#${r}" ${A.route===r?'class="on" aria-current="page"':''}>${l}</a>`).join('');html=html.replace('</nav>',nav+'</nav>').replace('V3 speichert Daten lokal','V4 speichert Daten lokal').replace('⌕ Suche & Assistent','⌕ Globale Suche');if(A.route==='tour')html=html.replace('<div class="top">','<div class="top" style="display:none">');if(V4.touring&&A.route!=='tour')html=html.replace('<div id="sicht">','<div class="sf4-tour-return"><button class="btn pri sm" data-go="tour">← Zur Live-Demo · Schritt '+(V4.tour+1)+'</button><button class="btn sm" data-act="sf4-tour-end">Tour beenden</button></div><div id="sicht">');return html;};
 const sf4OldDraw=zeichne;zeichne=function(){for(let u of V4.urls)URL.revokeObjectURL(u);V4.urls=[];sf4OldDraw();if(A.route==='vergleich'){if(V4.contractDoc)sf4Preview(V4.contractDoc,'sf4-cpreview');if(V4.invoiceDoc)sf4Preview(V4.invoiceDoc,'sf4-rpreview');}if(A.route==='copilot'&&V4.lastQuestion&&$('sf4-ask')){$('sf4-ask').value=V4.lastQuestion;sf4Ask(V4.lastQuestion);}};
 const sf4OldAct=aktion;aktion=async function(a,el){let d=el.dataset,c=vertrag(d.id||A.arg);switch(a){case 'sf4-scroll':$(d.target)?.scrollIntoView({behavior:'smooth',block:'start'});return;case 'sf4-filter':return sf4OldAct('v3-kpi',el);case 'sf4-saving':if(c)sf4SavingDialog(c);return;case 'sf4-close':$(d.target)?.close();return;case 'sf4-save-saving':{if(!c)return;let amount=Number($('sf4-save-amount').value),note=$('sf4-save-note').value.trim();if(!Number.isFinite(amount)||amount<0||(amount>0&&!note))return toast('Gültigen Betrag und bei Einsparung eine Begründung erfassen');c.sf4Saving={status:$('sf4-save-status').value,amount:runde(amount,2),note,am:iso(A.h)};protokoll('Einsparungsstatus für '+c.titel+' erfasst');sichern();$('sf4-saving-dialog').close();zeichne();toast('Einsparungsstatus gespeichert');return;}case 'sf4-decision-filter':V4.decision=d.key;V4.decisionLimit=30;zeichne();return;case 'sf4-decision-search':V4.q=$('sf4-decision-q').value;V4.decisionLimit=30;zeichne();return;case 'sf4-more-decisions':V4.decisionLimit=(V4.decisionLimit||30)+30;zeichne();return;case 'sf4-ask':sf4Ask($('sf4-ask').value);return;case 'sf4-example':$('sf4-ask').value=d.q;sf4Ask(d.q);return;case 'sf4-all-hits':V3.query=V4.lastQuestion;searchUI3();return;case 'sf4-compare-open':V4.compareId=d.id;V4.row=0;V4.contractDoc=V4.invoiceDoc='';gehe('vergleich');return;case 'sf4-tour-start':A.ws='demo';A.pfad=null;A.modal=null;V4.tour=-1;V4.touring=false;V3.filter={};V3.kpi=null;V4.lastQuestion='';sichern();gehe('tour');return;case 'sf41-begin':A.ws='demo';A.pfad=null;A.modal=null;V4.tour=0;V4.touring=true;V3.filter={};V3.kpi=null;sichern();zeichne();window.scrollTo(0,0);return;case 'sf4-tour-step':V4.tour=Math.max(-1,Math.min(4,+d.n));V4.touring=V4.tour>=0;zeichne();window.scrollTo(0,0);return;case 'sf4-tour-open':if(d.target==='vergleich'){V4.compareId='V1000';V4.row=0;V4.contractDoc=V4.invoiceDoc='';}gehe(d.target);return;case 'sf4-tour-end':V4.touring=false;V4.tour=-1;gehe('uebersicht');return;case 'sf4-rank':V4.supplierSort=d.key;zeichne();return;case 'sf4-property-open':V4.property=d.key;zeichne();return;case 'sf4-more-properties':V4.propertyLimit=(V4.propertyLimit||30)+30;zeichne();return;case 'ws-demo':case 'ws-leer':case 'ws-reset':V4.touring=false;V4.tour=-1;V4.compareId=V4.contractDoc=V4.invoiceDoc=V4.property=V4.lastQuestion=V4.q='';break;}return sf4OldAct(a,el);};
 document.addEventListener('change',e=>{let t=e.target;if(t.id==='sf4-compare-contract'){V4.compareId=t.value;V4.row=0;V4.contractDoc=V4.invoiceDoc='';zeichne();}else if(t.id==='sf4-compare-row'){V4.row=+t.value;V4.invoiceDoc='';zeichne();}else if(t.id==='sf4-cdoc'){V4.contractDoc=t.value;zeichne();}else if(t.id==='sf4-rdoc'){V4.invoiceDoc=t.value;zeichne();}else if(t.id==='sf4-property'){V4.property=t.value;zeichne();}});
